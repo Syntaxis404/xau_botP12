@@ -3,14 +3,14 @@
   "buy_signals": 1,
   "sell_signals": 0,
   "no_trade": 0,
-  "virtual_tp": 0,
+  "virtual_tp": 1,
   "virtual_sl": 0,
   "virtual_open": 0,
-  "virtual_win_rate": null,
+  "virtual_win_rate": 100.0,
   "exec_blocked": 0,
   "exec_blocked_tp": 0,
   "exec_blocked_sl": 0,
-  "missed_wins": 0,
+  "missed_wins": 1,
   "missed_losses": 0,
-  "last_updated": "2026-05-24T18:28:46Z"
+  "last_updated": "2026-05-24T18:33:40Z"
 }

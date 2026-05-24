@@ -1,16 +1,1 @@
-[
-  {
-    "cycle_id": "20260524_182846",
-    "ts": "2026-05-24T18:28:46Z",
-    "signal": "BUY",
-    "entry_price": 3350.0,
-    "sl": 3338.0,
-    "tp": 3381.0,
-    "setup_score": 72,
-    "exec_approved": true,
-    "strategy": "trend_following",
-    "regime": "Trending Up",
-    "volatility": "Normal",
-    "was_traded": false
-  }
-]
+[]
