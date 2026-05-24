@@ -1,0 +1,28 @@
+{
+  "open_trades": [
+    {
+      "id": 1,
+      "signal": "SELL",
+      "entry_price": 4523.2,
+      "stop_loss": 4550.51,
+      "take_profit": 4477.68,
+      "lot": 0.03,
+      "risk_usd": 100.0,
+      "session": "London",
+      "opened_at": "2026-05-23 08:47 UTC",
+      "regime": "Trending Down",
+      "volatility": "Normal",
+      "regime_label": "Trending Down \u00b7 Normal Volatility",
+      "score": 91,
+      "score_grade": "High Quality",
+      "score_label": "High",
+      "strategy": "trend_following",
+      "strategy_label": "Trend Following"
+    }
+  ],
+  "closed_trades": [],
+  "wins": 0,
+  "losses": 0,
+  "total_pnl": 0.0,
+  "total_pnl_usd": 0.0
+}

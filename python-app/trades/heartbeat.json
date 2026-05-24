@@ -1,0 +1,12 @@
+{
+  "bot_alive": false,
+  "watchdog_alive": false,
+  "mt5_alive": false,
+  "bridge_alive": false,
+  "telegram_alive": false,
+  "engine_alive": false,
+  "safe_mode": false,
+  "cycle_count": 0,
+  "uptime_seconds": 0,
+  "last_heartbeat": null
+}

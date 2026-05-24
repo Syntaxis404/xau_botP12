@@ -1,0 +1,16 @@
+{
+  "telegram": {
+    "token_source": "saved",
+    "chat_id_source": "saved",
+    "configured": true
+  },
+  "mt5": {
+    "login_source": "saved",
+    "password_source": "saved",
+    "server_source": "saved",
+    "configured": true
+  },
+  "missing_critical": [],
+  "overall": "complete",
+  "checked_at": "2026-05-24T16:35:10.812871Z"
+}

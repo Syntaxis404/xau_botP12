@@ -1,0 +1,25 @@
+{
+  "date": "2026-05-23",
+  "status": "active",
+  "today_approved": 1,
+  "today_blocked": 0,
+  "total_approved": 1,
+  "total_blocked": 0,
+  "by_priority": {
+    "High": 1,
+    "Medium": 0,
+    "Low": 0
+  },
+  "by_block_reason": {},
+  "recent_decisions": [
+    {
+      "timestamp": "2026-05-23 08:47 UTC",
+      "signal": "SELL",
+      "score": 91,
+      "priority": "High",
+      "approved": true,
+      "reason": null
+    }
+  ],
+  "last_updated": "2026-05-23 08:47 UTC"
+}

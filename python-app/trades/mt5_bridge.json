@@ -1,0 +1,70 @@
+{
+  "available": true,
+  "initialized": true,
+  "connected": true,
+  "account_detected": true,
+  "symbol_detected": true,
+  "mode": "external_windows",
+  "reason": "Connected successfully",
+  "detail": "",
+  "limitation": "",
+  "account": {
+    "login": 12345678,
+    "name": "Test Account",
+    "server": "Exness-MT5Trial7",
+    "currency": "USD",
+    "balance": 10,
+    "equity": 10,
+    "margin": 0,
+    "free_margin": 10,
+    "leverage": 2000,
+    "trade_mode": "Demo",
+    "demo": true
+  },
+  "symbol_info": {
+    "name": "XAUUSDm",
+    "description": "Gold vs US Dollar",
+    "bid": 3326.45,
+    "ask": 3326.75,
+    "spread": 30,
+    "digits": 2,
+    "trade_mode": 4,
+    "visible": true
+  },
+  "response_ms": 142.5,
+  "checked_at": "2026-05-24T06:10:00Z",
+  "platform": "Windows",
+  "steps": [
+    {
+      "name": "Package Import",
+      "ok": true,
+      "message": "MetaTrader5 imported successfully"
+    },
+    {
+      "name": "Credentials Check",
+      "ok": true,
+      "message": "Login #12345678 / Server: Exness-MT5Trial7"
+    },
+    {
+      "name": "MT5 Initialize",
+      "ok": true,
+      "message": "Initialized in 85 ms"
+    },
+    {
+      "name": "Account Info",
+      "ok": true,
+      "message": "#12345678 | Balance: USD 10.00 | Leverage: 1:2000"
+    },
+    {
+      "name": "Symbol XAUUSDm",
+      "ok": true,
+      "message": "Bid=3326.45 Ask=3326.75 Spread=30"
+    },
+    {
+      "name": "MT5 Shutdown",
+      "ok": true,
+      "message": "Connection closed cleanly"
+    }
+  ],
+  "pushed_at": "2026-05-24T06:07:09.512Z"
+}

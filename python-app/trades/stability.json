@@ -1,0 +1,46 @@
+{
+  "safe_mode": false,
+  "safe_mode_reason": null,
+  "safe_mode_activated_at": null,
+  "safe_mode_auto_clear_at": null,
+  "components": {
+    "watchdog": {
+      "status": "ok",
+      "last_ok_at": null,
+      "failures": 0,
+      "detail": "Not started"
+    },
+    "mt5": {
+      "status": "ok",
+      "last_ok_at": null,
+      "reconnect_attempts": 0,
+      "last_reconnect_at": null,
+      "last_reconnect_ok": null,
+      "detail": "Not checked yet"
+    },
+    "bridge": {
+      "status": "ok",
+      "last_sync_at": null,
+      "latency_ms": null,
+      "stale": false,
+      "detail": "Not checked yet"
+    },
+    "telegram": {
+      "status": "ok",
+      "failures": 0,
+      "last_ok_at": null,
+      "detail": "Not checked yet"
+    },
+    "trading_engine": {
+      "status": "ok",
+      "last_cycle_at": null,
+      "consecutive_failures": 0,
+      "detail": "Not started yet"
+    }
+  },
+  "uptime_since": null,
+  "total_reconnect_attempts": 0,
+  "cycle_count": 0,
+  "last_updated": null,
+  "version": 2
+}

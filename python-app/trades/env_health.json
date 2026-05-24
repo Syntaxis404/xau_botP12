@@ -1,0 +1,72 @@
+{
+  "status": "healthy",
+  "checked_at": "2026-05-24 16:35 UTC",
+  "python_version": "3.11.14",
+  "packages": [
+    {
+      "name": "pandas",
+      "pip_name": "pandas",
+      "import_name": "pandas",
+      "available": true,
+      "version": "3.0.3",
+      "critical": true,
+      "installed_this_session": false,
+      "description": "Data analysis & market data processing"
+    },
+    {
+      "name": "numpy",
+      "pip_name": "numpy",
+      "import_name": "numpy",
+      "available": true,
+      "version": "2.4.6",
+      "critical": true,
+      "installed_this_session": false,
+      "description": "Numerical computing for indicators"
+    },
+    {
+      "name": "yfinance",
+      "pip_name": "yfinance",
+      "import_name": "yfinance",
+      "available": true,
+      "version": "1.4.0",
+      "critical": true,
+      "installed_this_session": false,
+      "description": "Yahoo Finance market data feed"
+    },
+    {
+      "name": "requests",
+      "pip_name": "requests",
+      "import_name": "requests",
+      "available": true,
+      "version": "2.34.2",
+      "critical": true,
+      "installed_this_session": false,
+      "description": "HTTP client for Telegram & news feed"
+    },
+    {
+      "name": "pytz",
+      "pip_name": "pytz",
+      "import_name": "pytz",
+      "available": true,
+      "version": "2026.2",
+      "critical": true,
+      "installed_this_session": false,
+      "description": "Timezone support for session filtering"
+    },
+    {
+      "name": "MetaTrader5",
+      "pip_name": "MetaTrader5",
+      "import_name": "MetaTrader5",
+      "available": false,
+      "version": null,
+      "critical": false,
+      "installed_this_session": false,
+      "description": "MT5 live demo execution (Windows only)"
+    }
+  ],
+  "repair_log": [
+    "Missing: MetaTrader5 (optional)",
+    "Install failed: MetaTrader5"
+  ],
+  "all_critical_ok": true
+}

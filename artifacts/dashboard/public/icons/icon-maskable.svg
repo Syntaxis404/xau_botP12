@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0D1117"/>
+  <polyline points="90,235 155,212 220,224 288,196 352,207 422,182"
+    fill="none" stroke="#F5C518" stroke-width="8"
+    stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+  <rect x="90" y="252" width="332" height="5" rx="2.5" fill="#F5C518" opacity="0.12"/>
+  <text x="256" y="340"
+    font-family="Arial Black,Arial,Helvetica,sans-serif"
+    font-size="132" font-weight="900"
+    fill="#F5C518" text-anchor="middle" letter-spacing="-5">XAU</text>
+  <text x="256" y="392"
+    font-family="Arial,Helvetica,sans-serif"
+    font-size="44" font-weight="400"
+    fill="#F5C518" text-anchor="middle"
+    opacity="0.5" letter-spacing="14">MASTER BOT</text>
+  <rect x="110" y="416" width="292" height="2" rx="1" fill="#F5C518" opacity="0.15"/>
+</svg>

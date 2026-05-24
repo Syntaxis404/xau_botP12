@@ -1,0 +1,23 @@
+{
+  "trading_allowed": false,
+  "safe_mode": false,
+  "safe_mode_reason": null,
+  "safe_mode_activated_at": null,
+  "daily_loss_usd": 50.0,
+  "daily_loss_limit_usd": 0.0,
+  "daily_loss_limit_pct": 5.0,
+  "daily_pnl": -50.0,
+  "consecutive_loss_streak": 1,
+  "max_consecutive_losses": 3,
+  "consecutive_loss_cooldown_until": null,
+  "consecutive_loss_cooldown_active": false,
+  "last_spread": null,
+  "max_spread_points": 50.0,
+  "spread_blocked": false,
+  "session_name": "Closed",
+  "session_blocked": true,
+  "session_block_reason": "Market closed (weekend)",
+  "is_rollover": false,
+  "block_reason": "Market closed (weekend)",
+  "updated_at": "2026-05-24T08:59:53+00:00"
+}

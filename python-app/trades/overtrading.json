@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-05-24T14:11:56.487242+00:00",
+  "risk_score": 0,
+  "risk_label": "Low",
+  "excess_operations": {
+    "event_count": 0,
+    "events": [],
+    "window_minutes": 60,
+    "max_per_window": 5
+  },
+  "unnecessary_entries": {
+    "count": 0,
+    "threshold": 40,
+    "recent": []
+  },
+  "repetitive_signals": {
+    "count": 0,
+    "recent": []
+  },
+  "bad_conditions": {
+    "count": 0,
+    "recent": []
+  },
+  "frequency": {
+    "avg_daily_trades": 0.0,
+    "max_daily_trades": 0,
+    "overtraded_days": 0,
+    "total_days": 0
+  },
+  "cooldown_active": false,
+  "cooldown_reason": null
+}

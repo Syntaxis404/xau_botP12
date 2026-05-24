@@ -1,0 +1,54 @@
+{
+  "available": true,
+  "initialized": true,
+  "connected": true,
+  "account_detected": true,
+  "symbol_detected": true,
+  "mode": "external_windows",
+  "reason": "External MT5 (Windows bridge) — credentials configured, live data available from local Windows bot",
+  "detail": "",
+  "limitation": "",
+  "account": {
+    "login": 12345678,
+    "name": "Test Account",
+    "server": "Exness-MT5Trial7",
+    "currency": "USD",
+    "balance": 10,
+    "equity": 10,
+    "margin": 0,
+    "free_margin": 10,
+    "leverage": 2000,
+    "trade_mode": "Demo",
+    "demo": true
+  },
+  "symbol_info": {
+    "name": "XAUUSDm",
+    "description": "Gold vs US Dollar",
+    "bid": 3326.45,
+    "ask": 3326.75,
+    "spread": 30,
+    "digits": 2,
+    "trade_mode": 4,
+    "visible": true
+  },
+  "response_ms": 11.8,
+  "checked_at": "2026-05-24T16:34:39Z",
+  "platform": "Linux",
+  "steps": [
+    {
+      "name": "Package Import",
+      "ok": false,
+      "message": "MetaTrader5 package not installed (expected on Linux): No module named 'MetaTrader5'"
+    },
+    {
+      "name": "Credentials Check",
+      "ok": true,
+      "message": "MT5 credentials are configured — hybrid Windows bridge expected"
+    },
+    {
+      "name": "Bridge Status File",
+      "ok": true,
+      "message": "mt5_status.json has live data — account #12345678"
+    }
+  ]
+}

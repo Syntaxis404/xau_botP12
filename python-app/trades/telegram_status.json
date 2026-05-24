@@ -1,0 +1,9 @@
+{
+  "connected": true,
+  "token_configured": true,
+  "chat_id_configured": true,
+  "checked_at": "2026-05-24 16:35 UTC",
+  "error": null,
+  "last_alert_at": "2026-05-24 16:35 UTC",
+  "last_alert_type": "MESSAGE"
+}

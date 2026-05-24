@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-05-24T16:31:10.230304+00:00",
+  "data_points": 0,
+  "optimization_score": 0,
+  "optimization_status": "Insufficient data",
+  "recent_win_rate": null,
+  "score_threshold": {
+    "current": 40,
+    "optimal": 40,
+    "confidence": "Low",
+    "avg_win_score": null,
+    "avg_loss_score": null,
+    "separation": null
+  },
+  "regime_analysis": [],
+  "session_analysis": [],
+  "volatility_analysis": [],
+  "risk_mode": {
+    "current": "Normal",
+    "suggested": null,
+    "lot_multiplier": 1.0,
+    "sl_multiplier": 1.5
+  },
+  "suggested_actions": []
+}

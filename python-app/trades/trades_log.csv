@@ -1,0 +1,4 @@
+timestamp,signal,entry_price,rsi,ema50,ema200,atr,stop_loss,take_profit,session,trend
+2026-05-22 19:49 UTC,NO TRADE,4511.0,49.45,4523.92,4571.18,18.26,-,-,New York,Bearish
+2026-05-22 19:52 UTC,NO TRADE,4511.6,36.15,4523.95,4571.19,18.26,-,-,New York,Bearish 📉,Bearish 📉
+2026-05-22 19:54 UTC,NO TRADE,4511.9,36.88,4523.94,4571.19,18.26,-,-,New York,Bearish 📉,Bearish 📉

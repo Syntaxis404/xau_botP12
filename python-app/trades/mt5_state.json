@@ -1,0 +1,17 @@
+{
+  "mode": "simulation",
+  "connected": false,
+  "connection_message": null,
+  "account": {},
+  "open_positions": [],
+  "closed_positions": [],
+  "execution_logs": [],
+  "wins": 0,
+  "losses": 0,
+  "total_pnl_usd": 0.0,
+  "total_executed": 0,
+  "total_errors": 0,
+  "last_ping_ms": null,
+  "last_connected_at": null,
+  "last_updated": "2026-05-23 06:53:08 UTC"
+}

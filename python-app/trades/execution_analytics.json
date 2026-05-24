@@ -1,0 +1,61 @@
+{
+  "updated_at": "2026-05-24T14:11:57.039145+00:00",
+  "quality_score": 93,
+  "quality_label": "Excellent",
+  "total_trades": 0,
+  "latency": {
+    "avg_holding_min": null,
+    "min_holding_min": null,
+    "max_holding_min": null,
+    "std_holding_min": null,
+    "note": "Holding time used as execution latency proxy (MT5 timestamp precision required for exact latency)"
+  },
+  "slippage": {
+    "avg_pct_of_atr": null,
+    "quality": "No data",
+    "data_points": 0
+  },
+  "spread": {
+    "current_pts": 30,
+    "avg_pts": 30.0,
+    "cost_pct": 0.1,
+    "quality": "Normal"
+  },
+  "execution_decisions": {
+    "total": 1,
+    "approved": 1,
+    "blocked": 0,
+    "block_rate": 0.0,
+    "block_reasons": {}
+  },
+  "holding_analysis": [
+    {
+      "bucket": "<30m",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0
+    },
+    {
+      "bucket": "30-120m",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0
+    },
+    {
+      "bucket": "2-8h",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0
+    },
+    {
+      "bucket": ">8h",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "active": false,
+  "reason": null,
+  "reason_type": null,
+  "activated_at": null,
+  "expires_at": null,
+  "duration_minutes": 0,
+  "trade_timestamps": [],
+  "consecutive_losses": 0,
+  "current_atr_ratio": 0.98,
+  "total_cooldowns": 0,
+  "history": [],
+  "warning_sent": false,
+  "last_updated": "2026-05-23 21:23:24 UTC"
+}

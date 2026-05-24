@@ -1,0 +1,58 @@
+{
+  "updated_at": "2026-05-24T14:11:55.571653+00:00",
+  "total_trades": 0,
+  "quality_index": null,
+  "distribution": {
+    "high_quality": {
+      "count": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "pnl_usd": 0,
+      "avg_score": null
+    },
+    "medium_quality": {
+      "count": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "pnl_usd": 0,
+      "avg_score": null
+    },
+    "low_quality": {
+      "count": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "pnl_usd": 0,
+      "avg_score": null
+    },
+    "avoidable_loss": {
+      "count": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "pnl_usd": 0,
+      "avg_score": null
+    },
+    "high_quality_loss": {
+      "count": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "pnl_usd": 0,
+      "avg_score": null
+    },
+    "unscored": {
+      "count": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "pnl_usd": 0,
+      "avg_score": null
+    }
+  },
+  "by_strategy": {},
+  "avoidable_losses_detail": [],
+  "quality_trend": []
+}

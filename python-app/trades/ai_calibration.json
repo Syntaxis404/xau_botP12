@@ -1,0 +1,82 @@
+{
+  "updated_at": "2026-05-24T16:35:53.255294+00:00",
+  "calibration_confidence": 10,
+  "calibration_status": "No data",
+  "data_points": 0,
+  "overall_accuracy": null,
+  "score_thresholds": {
+    "current_high": 70,
+    "current_medium": 40,
+    "suggested_min": 40,
+    "avg_score_wins": null,
+    "avg_score_losses": null,
+    "score_separation": null
+  },
+  "filter_precision": [
+    {
+      "bucket": "high",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "precision": "No data"
+    },
+    {
+      "bucket": "medium",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "precision": "No data"
+    },
+    {
+      "bucket": "low",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "precision": "No data"
+    }
+  ],
+  "strategy_effectiveness": [
+    {
+      "name": "trend_following",
+      "display_name": "Trend Following",
+      "trades": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "pnl_usd": -50.0,
+      "effectiveness": "Insufficient data",
+      "auto_disabled": false,
+      "recommendation": "Collect more data"
+    },
+    {
+      "name": "mean_reversion",
+      "display_name": "Mean Reversion",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0,
+      "effectiveness": "Insufficient data",
+      "auto_disabled": false,
+      "recommendation": "Collect more data"
+    },
+    {
+      "name": "breakout_momentum",
+      "display_name": "Breakout Momentum",
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0,
+      "effectiveness": "Insufficient data",
+      "auto_disabled": false,
+      "recommendation": "Collect more data"
+    }
+  ],
+  "execution_decisions": {
+    "total": 1,
+    "approved": 1,
+    "blocked": 0,
+    "block_rate": 0.0
+  },
+  "recommendations": [
+    "System calibration nominal \u2014 no immediate action required"
+  ]
+}

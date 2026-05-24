@@ -1,0 +1,5 @@
+{
+  "daily_loss_limit_usd": 200,
+  "max_consecutive_losses": 4,
+  "consecutive_loss_cooldown_minutes": 30
+}

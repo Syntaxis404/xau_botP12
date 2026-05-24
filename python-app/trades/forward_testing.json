@@ -1,0 +1,37 @@
+{
+  "mode": "forward_testing",
+  "phase": "Initializing",
+  "status": "stopped",
+  "updated_at": "2026-05-24T14:55:28.636712+00:00",
+  "uptime_seconds": 0,
+  "loop_alive": false,
+  "stability": {
+    "score": 65,
+    "label": "Fair",
+    "restart_count": 30,
+    "crash_count": 0,
+    "consecutive_failures": 0
+  },
+  "signals_7d": {
+    "total": 3,
+    "buy": 0,
+    "sell": 0,
+    "no_trade": 3,
+    "per_day": 0.4,
+    "sessions": {
+      "New York": 3
+    }
+  },
+  "execution_7d": {
+    "total_trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate": null,
+    "pnl_usd": 0
+  },
+  "data_quality": 0,
+  "totals": {
+    "all_closed_trades": 0,
+    "all_signals_7d": 3
+  }
+}
