@@ -414,9 +414,23 @@ ROLLOVER_WINDOW_MINUTES = 15      # Block ± this many minutes around rollover
 # ──────────────────────────────────────────────────────────────────────────────
 # 12. FILE PATHS
 # ──────────────────────────────────────────────────────────────────────────────
-TRADES_DIR = "trades"
-LOGS_DIR   = "logs"
-DATA_DIR   = "data"
+TRADES_DIR    = "trades"
+LOGS_DIR      = "logs"
+DATA_DIR      = "data"
+ANALYTICS_DIR = "analytics"
+
+# ── Structured logging directories (auto-created at first write) ───────────────
+CYCLES_DIR  = os.path.join(LOGS_DIR,      "cycles")   # per-cycle JSONL
+EVENTS_DIR  = os.path.join(LOGS_DIR,      "events")   # runtime events JSONL
+
+# ── Key snapshot files (single-record JSON — dashboard live feed) ──────────────
+LAST_CYCLE_FILE   = os.path.join(TRADES_DIR,    "last_cycle.json")
+ACTIVITY_LOG_FILE = os.path.join(TRADES_DIR,    "activity_log.json")
+
+# ── Shadow / AI dataset files ─────────────────────────────────────────────────
+SHADOW_DECISIONS_FILE = os.path.join(ANALYTICS_DIR, "shadow_decisions.jsonl")
+SHADOW_ACTIVE_FILE    = os.path.join(ANALYTICS_DIR, "shadow_active.json")
+SHADOW_STATS_FILE     = os.path.join(ANALYTICS_DIR, "shadow_stats.json")
 
 TRADES_LOG_FILE       = os.path.join(TRADES_DIR, "trades_log.csv")
 PAPER_TRADES_FILE     = os.path.join(TRADES_DIR, "paper_trades.json")

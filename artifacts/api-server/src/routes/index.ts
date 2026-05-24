@@ -11,6 +11,7 @@ import analyticsRouter from "./analytics";
 import adaptiveRouter from "./adaptive";
 import aiRouter from "./ai";
 import advancedRouter from "./advanced";
+import cycleRouter from "./cycle";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(analyticsRouter);
 router.use(adaptiveRouter);
 router.use(aiRouter);
 router.use(advancedRouter);
+router.use(cycleRouter);
 
 export default router;

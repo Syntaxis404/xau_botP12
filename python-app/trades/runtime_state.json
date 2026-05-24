@@ -1,29 +1,14 @@
 {
   "status": "running",
-  "start_time": "2026-05-24 17:57:54 UTC",
-  "start_timestamp": 1779645474.50958,
-  "restart_count": 32,
+  "start_time": "2026-05-24 18:05:56 UTC",
+  "start_timestamp": 1779645956.552579,
+  "restart_count": 33,
   "total_crashes": 1,
   "last_crash_at": "2026-05-24 17:56:47 UTC",
   "last_crash_reason": "Startup crash in StabilityMonitor: invalid syntax (stability_monitor.py, line 489)",
   "consecutive_failures": 0,
-  "last_healthy_at": "2026-05-24 17:57:55 UTC",
+  "last_healthy_at": "2026-05-24 18:25:58 UTC",
   "recovery_events": [
-    {
-      "timestamp": "2026-05-23 08:47:48 UTC",
-      "type": "RESUMED",
-      "message": "Bot resumed via dashboard control"
-    },
-    {
-      "timestamp": "2026-05-23 08:52:49 UTC",
-      "type": "PAUSED",
-      "message": "Bot paused via dashboard control"
-    },
-    {
-      "timestamp": "2026-05-23 08:53:19 UTC",
-      "type": "RESUMED",
-      "message": "Bot resumed via dashboard control"
-    },
     {
       "timestamp": "2026-05-23 12:41:30 UTC",
       "type": "STARTUP",
@@ -258,6 +243,21 @@
       "timestamp": "2026-05-24 17:57:54 UTC",
       "type": "STARTUP",
       "message": "Bot started (run #32)"
+    },
+    {
+      "timestamp": "2026-05-24 18:05:10 UTC",
+      "type": "PAUSED",
+      "message": "Bot paused via dashboard control"
+    },
+    {
+      "timestamp": "2026-05-24 18:05:36 UTC",
+      "type": "SHUTDOWN",
+      "message": "Bot stopped cleanly"
+    },
+    {
+      "timestamp": "2026-05-24 18:05:56 UTC",
+      "type": "STARTUP",
+      "message": "Bot started (run #33)"
     }
   ],
   "health_checks": [
@@ -725,11 +725,41 @@
       "time": "2026-05-24 17:57:55 UTC",
       "status": "ok",
       "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 18:02:55 UTC",
+      "status": "ok",
+      "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 18:05:58 UTC",
+      "status": "ok",
+      "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 18:10:57 UTC",
+      "status": "ok",
+      "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 18:15:58 UTC",
+      "status": "ok",
+      "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 18:20:58 UTC",
+      "status": "ok",
+      "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 18:25:58 UTC",
+      "status": "ok",
+      "note": "cycle OK"
     }
   ],
-  "last_cycle_at": "2026-05-24 17:57:55 UTC",
+  "last_cycle_at": "2026-05-24 18:25:58 UTC",
   "paused_at": null,
-  "stop_timestamp": 1779645464.216362,
+  "stop_timestamp": 1779645936.411872,
   "startup_error": null,
   "startup_phase": "RUNNING",
   "startup_log": [
@@ -825,6 +855,51 @@
     },
     {
       "time": "2026-05-24 17:57:54 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 8/8: Loading paper_trading + mt5_connector"
+    },
+    {
+      "time": "2026-05-24 18:05:53 UTC",
+      "phase": "STARTING",
+      "detail": "Watchdog process launched"
+    },
+    {
+      "time": "2026-05-24 18:05:53 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 1/8: Loading env_repair"
+    },
+    {
+      "time": "2026-05-24 18:05:55 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 2/8: Loading runtime_state"
+    },
+    {
+      "time": "2026-05-24 18:05:56 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 3/8: Loading config"
+    },
+    {
+      "time": "2026-05-24 18:05:56 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 4/8: Loading crash_logger"
+    },
+    {
+      "time": "2026-05-24 18:05:56 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 5/8: Loading telegram_bot"
+    },
+    {
+      "time": "2026-05-24 18:05:56 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 6/8: Loading bot_control + diagnostics"
+    },
+    {
+      "time": "2026-05-24 18:05:56 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 7/8: Loading StabilityMonitor"
+    },
+    {
+      "time": "2026-05-24 18:05:56 UTC",
       "phase": "CONNECTING",
       "detail": "Step 8/8: Loading paper_trading + mt5_connector"
     }

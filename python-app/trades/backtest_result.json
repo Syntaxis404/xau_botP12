@@ -1,6 +1,6 @@
 {
   "status": "complete",
-  "completed_at": "2026-05-24T16:32:25Z",
+  "completed_at": "2026-05-24T18:04:00Z",
   "params": {
     "interval": "1h",
     "period": "6mo",
@@ -12,84 +12,84 @@
     "ema_slow": 200
   },
   "total_trades": 148,
-  "wins": 78,
-  "losses": 70,
-  "win_rate": 52.7,
-  "net_pnl": 23367.54,
-  "profit_factor": 1.71,
-  "expectancy": 157.89,
-  "sharpe_ratio": 3.48,
+  "wins": 70,
+  "losses": 78,
+  "win_rate": 47.3,
+  "net_pnl": -1421.79,
+  "profit_factor": 0.97,
+  "expectancy": -9.61,
+  "sharpe_ratio": -0.22,
   "avg_rr": 1.0,
-  "max_drawdown_usd": -7919.36,
-  "max_drawdown_pct": 60.81,
+  "max_drawdown_usd": -20721.28,
+  "max_drawdown_pct": 1002.81,
   "by_session": [
     {
       "key": "London + New York",
-      "trades": 41,
-      "wins": 25,
-      "losses": 16,
-      "win_rate": 61.0,
-      "net_pnl": 14789.7
-    },
-    {
-      "key": "New York",
-      "trades": 41,
-      "wins": 20,
-      "losses": 21,
-      "win_rate": 48.8,
-      "net_pnl": 6514.01
+      "trades": 36,
+      "wins": 19,
+      "losses": 17,
+      "win_rate": 52.8,
+      "net_pnl": 2520.84
     },
     {
       "key": "London",
-      "trades": 66,
+      "trades": 69,
       "wins": 33,
-      "losses": 33,
-      "win_rate": 50.0,
-      "net_pnl": 2063.83
+      "losses": 36,
+      "win_rate": 47.8,
+      "net_pnl": -964.02
+    },
+    {
+      "key": "New York",
+      "trades": 43,
+      "wins": 18,
+      "losses": 25,
+      "win_rate": 41.9,
+      "net_pnl": -2978.61
     }
   ],
   "by_signal": [
     {
       "key": "BUY",
-      "trades": 81,
-      "wins": 48,
-      "losses": 33,
-      "win_rate": 59.3,
-      "net_pnl": 22969.54
+      "trades": 78,
+      "wins": 41,
+      "losses": 37,
+      "win_rate": 52.6,
+      "net_pnl": 1683.38
     },
     {
       "key": "SELL",
-      "trades": 67,
-      "wins": 30,
-      "losses": 37,
-      "win_rate": 44.8,
-      "net_pnl": 398.0
+      "trades": 70,
+      "wins": 29,
+      "losses": 41,
+      "win_rate": 41.4,
+      "net_pnl": -3105.17
     }
   ],
   "by_month": [
     {
       "key": "2025-12",
-      "net_pnl": 235.01,
+      "net_pnl": -1101.05,
       "trades": 19,
-      "wins": 8,
-      "losses": 11,
-      "win_rate": 42.1
+      "wins": 7,
+      "losses": 12,
+      "win_rate": 36.8
     },
     {
       "key": "2026-01",
-      "net_pnl": 3167.37,
-      "trades": 7,
+      "net_pnl": -1769.78,
+      "trades": 10,
       "wins": 4,
-      "losses": 3,
-      "win_rate": 57.1
+      "losses": 6,
+      "win_rate": 40.0
     },
     {
       "key": "2026-02",
-      "net_pnl": 9443.75,
-      "trades": 43,
-      "wins": 22,
-      "losses": 21,
-      "win_rate": 51.2
+      "net_pnl": -8680.66,
+      "trades": 41,
+      "wins": 16,
+      "losses": 25,
+      "win_rate": 39.0
     },
     {
       "key": "2026-03",
@@ -101,11 +101,11 @@
     },
     {
       "key": "2026-04",
-      "net_pnl": 1877.81,
-      "trades": 25,
-      "wins": 12,
+      "net_pnl": 1486.1,
+      "trades": 24,
+      "wins": 11,
       "losses": 13,
-      "win_rate": 48.0
+      "win_rate": 45.8
     },
     {
       "key": "2026-05",
@@ -119,1036 +119,1036 @@
   "equity_curve": [
     {
       "time": "2025-12-02 05:00 UTC",
-      "equity": -667.39,
+      "equity": -666.96,
       "trade_id": 1,
       "result": "LOSS",
-      "pnl": -667.39
+      "pnl": -666.96
     },
     {
       "time": "2025-12-02 05:00 UTC",
-      "equity": -1328.03,
+      "equity": -1327.17,
       "trade_id": 2,
       "result": "LOSS",
-      "pnl": -660.64
+      "pnl": -660.21
     },
     {
-      "time": "2025-12-15 22:00 UTC",
-      "equity": -1541.67,
+      "time": "2025-12-16 00:00 UTC",
+      "equity": -1736.67,
       "trade_id": 3,
       "result": "LOSS",
-      "pnl": -213.64
+      "pnl": -409.5
     },
     {
-      "time": "2025-12-15 21:00 UTC",
-      "equity": -1745.13,
+      "time": "2025-12-16 00:00 UTC",
+      "equity": -2107.7,
       "trade_id": 4,
       "result": "LOSS",
-      "pnl": -203.46
+      "pnl": -371.03
     },
     {
-      "time": "2025-12-15 21:00 UTC",
-      "equity": -1949.99,
+      "time": "2025-12-16 00:00 UTC",
+      "equity": -2480.13,
       "trade_id": 5,
       "result": "LOSS",
-      "pnl": -204.86
+      "pnl": -372.43
     },
     {
-      "time": "2025-12-15 21:00 UTC",
-      "equity": -2163.85,
+      "time": "2025-12-16 00:00 UTC",
+      "equity": -2835.84,
       "trade_id": 6,
       "result": "LOSS",
-      "pnl": -213.86
+      "pnl": -355.71
     },
     {
-      "time": "2025-12-16 09:00 UTC",
-      "equity": -1851.42,
+      "time": "2025-12-16 00:00 UTC",
+      "equity": -3187.48,
       "trade_id": 7,
-      "result": "WIN",
-      "pnl": 312.43
+      "result": "LOSS",
+      "pnl": -351.64
     },
     {
       "time": "2025-12-29 09:00 UTC",
-      "equity": -2294.67,
+      "equity": -3630.73,
       "trade_id": 8,
       "result": "LOSS",
       "pnl": -443.25
     },
     {
       "time": "2025-12-29 10:00 UTC",
-      "equity": -2742.1,
+      "equity": -4078.16,
       "trade_id": 9,
       "result": "LOSS",
       "pnl": -447.43
     },
     {
       "time": "2025-12-30 07:00 UTC",
-      "equity": -2092.38,
+      "equity": -3428.44,
       "trade_id": 10,
       "result": "WIN",
       "pnl": 649.72
     },
     {
       "time": "2025-12-31 00:00 UTC",
-      "equity": -2583.31,
+      "equity": -3919.37,
       "trade_id": 11,
       "result": "LOSS",
       "pnl": -490.93
     },
     {
       "time": "2025-12-30 07:00 UTC",
-      "equity": -1904.17,
+      "equity": -3240.23,
       "trade_id": 12,
       "result": "WIN",
       "pnl": 679.14
     },
     {
       "time": "2025-12-30 07:00 UTC",
-      "equity": -1223.6,
+      "equity": -2559.66,
       "trade_id": 13,
       "result": "WIN",
       "pnl": 680.57
     },
     {
       "time": "2025-12-31 00:00 UTC",
-      "equity": -1727.82,
+      "equity": -3063.88,
       "trade_id": 14,
       "result": "LOSS",
       "pnl": -504.22
     },
     {
       "time": "2025-12-30 07:00 UTC",
-      "equity": -1084.82,
+      "equity": -2420.88,
       "trade_id": 15,
       "result": "WIN",
       "pnl": 643.0
     },
     {
       "time": "2025-12-30 07:00 UTC",
-      "equity": -478.39,
+      "equity": -1814.45,
       "trade_id": 16,
       "result": "WIN",
       "pnl": 606.43
     },
     {
       "time": "2025-12-30 08:00 UTC",
-      "equity": 108.61,
+      "equity": -1227.45,
       "trade_id": 17,
       "result": "WIN",
       "pnl": 587.0
     },
     {
       "time": "2025-12-30 07:00 UTC",
-      "equity": 694.33,
+      "equity": -641.73,
       "trade_id": 18,
       "result": "WIN",
       "pnl": 585.72
     },
     {
       "time": "2025-12-31 00:00 UTC",
-      "equity": 235.01,
+      "equity": -1101.05,
       "trade_id": 19,
       "result": "LOSS",
       "pnl": -459.32
     },
     {
       "time": "2026-01-05 10:00 UTC",
-      "equity": -29.85,
+      "equity": -1365.91,
       "trade_id": 20,
       "result": "LOSS",
       "pnl": -264.86
     },
     {
       "time": "2026-01-05 22:00 UTC",
-      "equity": -293.53,
+      "equity": -1629.59,
       "trade_id": 21,
       "result": "LOSS",
       "pnl": -263.68
     },
     {
       "time": "2026-01-06 00:00 UTC",
-      "equity": -548.32,
+      "equity": -1884.38,
       "trade_id": 22,
       "result": "LOSS",
       "pnl": -254.79
     },
     {
       "time": "2026-01-08 10:00 UTC",
-      "equity": -234.75,
+      "equity": -1570.81,
       "trade_id": 23,
       "result": "WIN",
       "pnl": 313.57
     },
     {
       "time": "2026-01-22 10:00 UTC",
-      "equity": 441.82,
+      "equity": -894.24,
       "trade_id": 24,
       "result": "WIN",
       "pnl": 676.57
     },
     {
       "time": "2026-01-29 12:00 UTC",
-      "equity": 1856.67,
+      "equity": 520.61,
       "trade_id": 25,
       "result": "WIN",
       "pnl": 1414.85
     },
     {
       "time": "2026-01-29 16:00 UTC",
-      "equity": 3402.38,
+      "equity": 2066.32,
       "trade_id": 26,
       "result": "WIN",
       "pnl": 1545.71
     },
     {
-      "time": "2026-02-02 13:00 UTC",
-      "equity": 1888.45,
+      "time": "2026-01-30 12:00 UTC",
+      "equity": 450.82,
       "trade_id": 27,
       "result": "LOSS",
-      "pnl": -1513.93
+      "pnl": -1615.5
     },
     {
-      "time": "2026-02-02 13:00 UTC",
-      "equity": 330.91,
+      "time": "2026-01-30 12:00 UTC",
+      "equity": -1208.29,
       "trade_id": 28,
       "result": "LOSS",
-      "pnl": -1557.54
+      "pnl": -1659.11
     },
     {
-      "time": "2026-02-02 13:00 UTC",
-      "equity": -1187.2,
+      "time": "2026-01-30 13:00 UTC",
+      "equity": -2870.83,
       "trade_id": 29,
       "result": "LOSS",
-      "pnl": -1518.11
+      "pnl": -1662.54
     },
     {
-      "time": "2026-02-03 01:00 UTC",
-      "equity": 1125.09,
+      "time": "2026-02-01 18:00 UTC",
+      "equity": -4623.15,
       "trade_id": 30,
-      "result": "WIN",
-      "pnl": 2312.29
+      "result": "LOSS",
+      "pnl": -1752.32
     },
     {
-      "time": "2026-02-03 02:00 UTC",
-      "equity": 3436.8,
+      "time": "2026-02-02 00:00 UTC",
+      "equity": -6564.79,
       "trade_id": 31,
-      "result": "WIN",
-      "pnl": 2311.71
+      "result": "LOSS",
+      "pnl": -1941.64
     },
     {
-      "time": "2026-02-03 01:00 UTC",
-      "equity": 5768.51,
+      "time": "2026-02-02 00:00 UTC",
+      "equity": -8533.43,
       "trade_id": 32,
-      "result": "WIN",
-      "pnl": 2331.71
+      "result": "LOSS",
+      "pnl": -1968.64
     },
     {
-      "time": "2026-02-03 01:00 UTC",
-      "equity": 8077.08,
+      "time": "2026-02-02 00:00 UTC",
+      "equity": -10521.15,
       "trade_id": 33,
-      "result": "WIN",
-      "pnl": 2308.57
+      "result": "LOSS",
+      "pnl": -1987.72
     },
     {
       "time": "2026-02-03 20:00 UTC",
-      "equity": 10459.94,
+      "equity": -11353.11,
       "trade_id": 34,
-      "result": "WIN",
-      "pnl": 2382.86
+      "result": "LOSS",
+      "pnl": -831.96
+    },
+    {
+      "time": "2026-02-03 19:00 UTC",
+      "equity": -12163.54,
+      "trade_id": 35,
+      "result": "LOSS",
+      "pnl": -810.43
+    },
+    {
+      "time": "2026-02-03 20:00 UTC",
+      "equity": -12889.11,
+      "trade_id": 36,
+      "result": "LOSS",
+      "pnl": -725.57
+    },
+    {
+      "time": "2026-02-03 19:00 UTC",
+      "equity": -13615.97,
+      "trade_id": 37,
+      "result": "LOSS",
+      "pnl": -726.86
     },
     {
       "time": "2026-02-04 10:00 UTC",
-      "equity": 11592.37,
-      "trade_id": 35,
+      "equity": -12483.54,
+      "trade_id": 38,
       "result": "WIN",
       "pnl": 1132.43
     },
     {
       "time": "2026-02-04 10:00 UTC",
-      "equity": 12717.66,
-      "trade_id": 36,
+      "equity": -11358.25,
+      "trade_id": 39,
       "result": "WIN",
       "pnl": 1125.29
     },
     {
-      "time": "2026-02-04 11:00 UTC",
-      "equity": 12079.73,
-      "trade_id": 37,
-      "result": "LOSS",
-      "pnl": -637.93
-    },
-    {
-      "time": "2026-02-04 18:00 UTC",
-      "equity": 13022.73,
-      "trade_id": 38,
+      "time": "2026-02-04 09:00 UTC",
+      "equity": -10613.25,
+      "trade_id": 40,
       "result": "WIN",
-      "pnl": 943.0
+      "pnl": 745.0
     },
     {
       "time": "2026-02-08 18:00 UTC",
-      "equity": 12185.73,
-      "trade_id": 39,
+      "equity": -11450.25,
+      "trade_id": 41,
       "result": "LOSS",
       "pnl": -837.0
     },
     {
       "time": "2026-02-08 18:00 UTC",
-      "equity": 11406.8,
-      "trade_id": 40,
+      "equity": -12229.18,
+      "trade_id": 42,
       "result": "LOSS",
       "pnl": -778.93
     },
     {
       "time": "2026-02-08 18:00 UTC",
-      "equity": 10696.12,
-      "trade_id": 41,
-      "result": "LOSS",
-      "pnl": -710.68
-    },
-    {
-      "time": "2026-02-08 18:00 UTC",
-      "equity": 10041.91,
-      "trade_id": 42,
-      "result": "LOSS",
-      "pnl": -654.21
-    },
-    {
-      "time": "2026-02-08 18:00 UTC",
-      "equity": 9408.05,
+      "equity": -12948.32,
       "trade_id": 43,
       "result": "LOSS",
-      "pnl": -633.86
+      "pnl": -719.14
     },
     {
       "time": "2026-02-08 18:00 UTC",
-      "equity": 8771.3,
+      "equity": -13611.0,
       "trade_id": 44,
       "result": "LOSS",
-      "pnl": -636.75
+      "pnl": -662.68
     },
     {
       "time": "2026-02-08 18:00 UTC",
-      "equity": 8278.66,
+      "equity": -14253.32,
       "trade_id": 45,
       "result": "LOSS",
-      "pnl": -492.64
+      "pnl": -642.32
     },
     {
       "time": "2026-02-08 18:00 UTC",
-      "equity": 7789.34,
+      "equity": -14898.53,
       "trade_id": 46,
       "result": "LOSS",
-      "pnl": -489.32
+      "pnl": -645.21
+    },
+    {
+      "time": "2026-02-08 18:00 UTC",
+      "equity": -15399.64,
+      "trade_id": 47,
+      "result": "LOSS",
+      "pnl": -501.11
+    },
+    {
+      "time": "2026-02-08 18:00 UTC",
+      "equity": -15897.43,
+      "trade_id": 48,
+      "result": "LOSS",
+      "pnl": -497.79
     },
     {
       "time": "2026-02-09 15:00 UTC",
-      "equity": 7272.8,
-      "trade_id": 47,
+      "equity": -16431.86,
+      "trade_id": 49,
       "result": "LOSS",
-      "pnl": -516.54
+      "pnl": -534.43
     },
     {
       "time": "2026-02-09 11:00 UTC",
-      "equity": 6755.62,
-      "trade_id": 48,
+      "equity": -16966.93,
+      "trade_id": 50,
       "result": "LOSS",
-      "pnl": -517.18
+      "pnl": -535.07
     },
     {
       "time": "2026-02-09 00:00 UTC",
-      "equity": 6197.62,
-      "trade_id": 49,
+      "equity": -17542.82,
+      "trade_id": 51,
       "result": "LOSS",
-      "pnl": -558.0
+      "pnl": -575.89
     },
     {
-      "time": "2026-02-09 10:00 UTC",
-      "equity": 5623.76,
-      "trade_id": 50,
+      "time": "2026-02-09 11:00 UTC",
+      "equity": -18134.57,
+      "trade_id": 52,
       "result": "LOSS",
-      "pnl": -573.86
+      "pnl": -591.75
     },
     {
       "time": "2026-02-12 18:00 UTC",
-      "equity": 5103.37,
-      "trade_id": 51,
+      "equity": -18654.96,
+      "trade_id": 53,
       "result": "LOSS",
       "pnl": -520.39
     },
     {
       "time": "2026-02-13 09:00 UTC",
-      "equity": 5831.8,
-      "trade_id": 52,
+      "equity": -17926.53,
+      "trade_id": 54,
       "result": "WIN",
       "pnl": 728.43
     },
     {
       "time": "2026-02-13 09:00 UTC",
-      "equity": 6598.23,
-      "trade_id": 53,
+      "equity": -17160.1,
+      "trade_id": 55,
       "result": "WIN",
       "pnl": 766.43
     },
     {
       "time": "2026-02-13 11:00 UTC",
-      "equity": 7389.8,
-      "trade_id": 54,
+      "equity": -16368.53,
+      "trade_id": 56,
       "result": "WIN",
       "pnl": 791.57
     },
     {
       "time": "2026-02-12 23:00 UTC",
-      "equity": 8193.51,
-      "trade_id": 55,
+      "equity": -15564.82,
+      "trade_id": 57,
       "result": "WIN",
       "pnl": 803.71
     },
     {
       "time": "2026-02-13 08:00 UTC",
-      "equity": 8999.22,
-      "trade_id": 56,
+      "equity": -14759.11,
+      "trade_id": 58,
       "result": "WIN",
       "pnl": 805.71
     },
     {
       "time": "2026-02-13 08:00 UTC",
-      "equity": 9837.65,
-      "trade_id": 57,
+      "equity": -13920.68,
+      "trade_id": 59,
       "result": "WIN",
       "pnl": 838.43
     },
     {
       "time": "2026-02-13 09:00 UTC",
-      "equity": 10705.22,
-      "trade_id": 58,
+      "equity": -13053.11,
+      "trade_id": 60,
       "result": "WIN",
       "pnl": 867.57
     },
     {
-      "time": "2026-02-17 00:00 UTC",
-      "equity": 11344.51,
-      "trade_id": 59,
-      "result": "WIN",
-      "pnl": 639.29
-    },
-    {
       "time": "2026-02-18 09:00 UTC",
-      "equity": 11063.8,
-      "trade_id": 60,
+      "equity": -13333.82,
+      "trade_id": 61,
       "result": "LOSS",
       "pnl": -280.71
     },
     {
       "time": "2026-02-18 18:00 UTC",
-      "equity": 11463.09,
-      "trade_id": 61,
+      "equity": -12934.53,
+      "trade_id": 62,
       "result": "WIN",
       "pnl": 399.29
     },
     {
       "time": "2026-02-18 18:00 UTC",
-      "equity": 11859.52,
-      "trade_id": 62,
+      "equity": -12538.1,
+      "trade_id": 63,
       "result": "WIN",
       "pnl": 396.43
     },
     {
       "time": "2026-02-18 18:00 UTC",
-      "equity": 12254.81,
-      "trade_id": 63,
+      "equity": -12142.81,
+      "trade_id": 64,
       "result": "WIN",
       "pnl": 395.29
     },
     {
       "time": "2026-02-18 18:00 UTC",
-      "equity": 12636.81,
-      "trade_id": 64,
+      "equity": -11760.81,
+      "trade_id": 65,
       "result": "WIN",
       "pnl": 382.0
     },
     {
       "time": "2026-02-19 01:00 UTC",
-      "equity": 12352.24,
-      "trade_id": 65,
+      "equity": -12045.38,
+      "trade_id": 66,
       "result": "LOSS",
       "pnl": -284.57
     },
     {
       "time": "2026-02-19 01:00 UTC",
-      "equity": 12052.45,
-      "trade_id": 66,
+      "equity": -12345.17,
+      "trade_id": 67,
       "result": "LOSS",
       "pnl": -299.79
     },
     {
       "time": "2026-02-19 01:00 UTC",
-      "equity": 11734.56,
-      "trade_id": 67,
+      "equity": -12663.06,
+      "trade_id": 68,
       "result": "LOSS",
       "pnl": -317.89
     },
     {
       "time": "2026-02-24 13:00 UTC",
-      "equity": 12271.13,
-      "trade_id": 68,
+      "equity": -12126.49,
+      "trade_id": 69,
       "result": "WIN",
       "pnl": 536.57
     },
     {
       "time": "2026-02-24 20:00 UTC",
-      "equity": 12846.13,
-      "trade_id": 69,
+      "equity": -11551.49,
+      "trade_id": 70,
       "result": "WIN",
       "pnl": 575.0
     },
     {
       "time": "2026-03-03 04:00 UTC",
-      "equity": 12348.67,
-      "trade_id": 70,
+      "equity": -12048.95,
+      "trade_id": 71,
       "result": "LOSS",
       "pnl": -497.46
     },
     {
       "time": "2026-03-03 09:00 UTC",
-      "equity": 11457.13,
-      "trade_id": 71,
+      "equity": -12940.49,
+      "trade_id": 72,
       "result": "LOSS",
       "pnl": -891.54
     },
     {
       "time": "2026-03-03 20:00 UTC",
-      "equity": 12837.27,
-      "trade_id": 72,
+      "equity": -11560.35,
+      "trade_id": 73,
       "result": "WIN",
       "pnl": 1380.14
     },
     {
       "time": "2026-03-10 09:00 UTC",
-      "equity": 12394.55,
-      "trade_id": 73,
+      "equity": -12003.07,
+      "trade_id": 74,
       "result": "LOSS",
       "pnl": -442.72
     },
     {
       "time": "2026-03-11 09:00 UTC",
-      "equity": 12865.98,
-      "trade_id": 74,
+      "equity": -11531.64,
+      "trade_id": 75,
       "result": "WIN",
       "pnl": 471.43
     },
     {
       "time": "2026-03-11 09:00 UTC",
-      "equity": 13357.55,
-      "trade_id": 75,
+      "equity": -11040.07,
+      "trade_id": 76,
       "result": "WIN",
       "pnl": 491.57
     },
     {
       "time": "2026-03-10 14:00 UTC",
-      "equity": 13798.69,
-      "trade_id": 76,
+      "equity": -10598.93,
+      "trade_id": 77,
       "result": "WIN",
       "pnl": 441.14
     },
     {
       "time": "2026-03-10 14:00 UTC",
-      "equity": 14229.83,
-      "trade_id": 77,
+      "equity": -10167.79,
+      "trade_id": 78,
       "result": "WIN",
       "pnl": 431.14
     },
     {
       "time": "2026-03-11 18:00 UTC",
-      "equity": 13899.94,
-      "trade_id": 78,
+      "equity": -10497.68,
+      "trade_id": 79,
       "result": "LOSS",
       "pnl": -329.89
     },
     {
       "time": "2026-03-11 18:00 UTC",
-      "equity": 13582.9,
-      "trade_id": 79,
+      "equity": -10814.72,
+      "trade_id": 80,
       "result": "LOSS",
       "pnl": -317.04
     },
     {
       "time": "2026-03-12 04:00 UTC",
-      "equity": 14051.62,
-      "trade_id": 80,
+      "equity": -10346.0,
+      "trade_id": 81,
       "result": "WIN",
       "pnl": 468.72
     },
     {
       "time": "2026-03-12 03:00 UTC",
-      "equity": 14522.76,
-      "trade_id": 81,
+      "equity": -9874.86,
+      "trade_id": 82,
       "result": "WIN",
       "pnl": 471.14
     },
     {
       "time": "2026-03-26 01:00 UTC",
-      "equity": 15486.33,
-      "trade_id": 82,
+      "equity": -8911.29,
+      "trade_id": 83,
       "result": "WIN",
       "pnl": 963.57
     },
     {
       "time": "2026-03-26 01:00 UTC",
-      "equity": 16446.19,
-      "trade_id": 83,
+      "equity": -7951.43,
+      "trade_id": 84,
       "result": "WIN",
       "pnl": 959.86
     },
     {
       "time": "2026-03-25 15:00 UTC",
-      "equity": 17433.19,
-      "trade_id": 84,
+      "equity": -6964.43,
+      "trade_id": 85,
       "result": "WIN",
       "pnl": 987.0
     },
     {
       "time": "2026-03-29 19:00 UTC",
-      "equity": 18067.76,
-      "trade_id": 85,
+      "equity": -6329.86,
+      "trade_id": 86,
       "result": "WIN",
       "pnl": 634.57
     },
     {
       "time": "2026-03-29 19:00 UTC",
-      "equity": 18719.05,
-      "trade_id": 86,
+      "equity": -5678.57,
+      "trade_id": 87,
       "result": "WIN",
       "pnl": 651.29
     },
     {
       "time": "2026-03-29 19:00 UTC",
-      "equity": 19377.19,
-      "trade_id": 87,
+      "equity": -5020.43,
+      "trade_id": 88,
       "result": "WIN",
       "pnl": 658.14
     },
     {
       "time": "2026-03-30 14:00 UTC",
-      "equity": 20035.62,
-      "trade_id": 88,
+      "equity": -4362.0,
+      "trade_id": 89,
       "result": "WIN",
       "pnl": 658.43
     },
     {
       "time": "2026-03-30 21:00 UTC",
-      "equity": 19548.66,
-      "trade_id": 89,
+      "equity": -4848.96,
+      "trade_id": 90,
       "result": "LOSS",
       "pnl": -486.96
     },
     {
       "time": "2026-03-30 20:00 UTC",
-      "equity": 20178.66,
-      "trade_id": 90,
+      "equity": -4218.96,
+      "trade_id": 91,
       "result": "WIN",
       "pnl": 630.0
     },
     {
       "time": "2026-03-31 20:00 UTC",
-      "equity": 19726.95,
-      "trade_id": 91,
+      "equity": -4670.67,
+      "trade_id": 92,
       "result": "LOSS",
       "pnl": -451.71
     },
     {
       "time": "2026-03-31 20:00 UTC",
-      "equity": 19269.88,
-      "trade_id": 92,
+      "equity": -5127.74,
+      "trade_id": 93,
       "result": "LOSS",
       "pnl": -457.07
     },
     {
       "time": "2026-04-01 02:00 UTC",
-      "equity": 18823.52,
-      "trade_id": 93,
+      "equity": -5574.1,
+      "trade_id": 94,
       "result": "LOSS",
       "pnl": -446.36
     },
     {
       "time": "2026-03-31 20:00 UTC",
-      "equity": 18369.66,
-      "trade_id": 94,
+      "equity": -6027.96,
+      "trade_id": 95,
       "result": "LOSS",
       "pnl": -453.86
     },
     {
       "time": "2026-04-01 02:00 UTC",
-      "equity": 17903.27,
-      "trade_id": 95,
+      "equity": -6494.35,
+      "trade_id": 96,
       "result": "LOSS",
       "pnl": -466.39
     },
     {
       "time": "2026-04-01 03:00 UTC",
-      "equity": 17422.31,
-      "trade_id": 96,
+      "equity": -6975.31,
+      "trade_id": 97,
       "result": "LOSS",
       "pnl": -480.96
     },
     {
       "time": "2026-04-01 07:00 UTC",
-      "equity": 16934.49,
-      "trade_id": 97,
+      "equity": -7463.13,
+      "trade_id": 98,
       "result": "LOSS",
       "pnl": -487.82
     },
     {
       "time": "2026-04-02 10:00 UTC",
-      "equity": 17858.49,
-      "trade_id": 98,
+      "equity": -6539.13,
+      "trade_id": 99,
       "result": "WIN",
       "pnl": 924.0
     },
     {
       "time": "2026-04-06 21:00 UTC",
-      "equity": 17563.52,
-      "trade_id": 99,
+      "equity": -6834.1,
+      "trade_id": 100,
       "result": "LOSS",
       "pnl": -294.97
     },
     {
       "time": "2026-04-06 21:00 UTC",
-      "equity": 17271.55,
-      "trade_id": 100,
+      "equity": -7126.07,
+      "trade_id": 101,
       "result": "LOSS",
       "pnl": -291.97
     },
     {
       "time": "2026-04-07 04:00 UTC",
-      "equity": 17713.41,
-      "trade_id": 101,
+      "equity": -6684.21,
+      "trade_id": 102,
       "result": "WIN",
       "pnl": 441.86
     },
     {
       "time": "2026-04-09 11:00 UTC",
-      "equity": 18314.84,
-      "trade_id": 102,
+      "equity": -6082.78,
+      "trade_id": 103,
       "result": "WIN",
       "pnl": 601.43
     },
     {
       "time": "2026-04-09 09:00 UTC",
-      "equity": 18966.98,
-      "trade_id": 103,
+      "equity": -5430.64,
+      "trade_id": 104,
       "result": "WIN",
       "pnl": 652.14
     },
     {
       "time": "2026-04-09 11:00 UTC",
-      "equity": 19609.41,
-      "trade_id": 104,
+      "equity": -4788.21,
+      "trade_id": 105,
       "result": "WIN",
       "pnl": 642.43
     },
     {
       "time": "2026-04-09 11:00 UTC",
-      "equity": 20244.12,
-      "trade_id": 105,
+      "equity": -4153.5,
+      "trade_id": 106,
       "result": "WIN",
       "pnl": 634.71
     },
     {
       "time": "2026-04-09 11:00 UTC",
-      "equity": 20897.26,
-      "trade_id": 106,
+      "equity": -3500.36,
+      "trade_id": 107,
       "result": "WIN",
       "pnl": 653.14
     },
     {
       "time": "2026-04-12 21:00 UTC",
-      "equity": 21428.69,
-      "trade_id": 107,
+      "equity": -2968.93,
+      "trade_id": 108,
       "result": "WIN",
       "pnl": 531.43
     },
     {
       "time": "2026-04-17 08:00 UTC",
-      "equity": 21775.12,
-      "trade_id": 108,
+      "equity": -2622.5,
+      "trade_id": 109,
       "result": "WIN",
       "pnl": 346.43
     },
     {
       "time": "2026-04-17 08:00 UTC",
-      "equity": 22145.12,
-      "trade_id": 109,
+      "equity": -2252.5,
+      "trade_id": 110,
       "result": "WIN",
       "pnl": 370.0
     },
     {
       "time": "2026-04-21 10:00 UTC",
-      "equity": 21881.12,
-      "trade_id": 110,
+      "equity": -2516.5,
+      "trade_id": 111,
       "result": "LOSS",
       "pnl": -264.0
     },
     {
       "time": "2026-04-21 10:00 UTC",
-      "equity": 21590.87,
-      "trade_id": 111,
+      "equity": -2806.75,
+      "trade_id": 112,
       "result": "LOSS",
       "pnl": -290.25
     },
     {
       "time": "2026-04-21 13:00 UTC",
-      "equity": 21251.12,
-      "trade_id": 112,
+      "equity": -3146.5,
+      "trade_id": 113,
       "result": "LOSS",
       "pnl": -339.75
     },
     {
       "time": "2026-04-21 13:00 UTC",
-      "equity": 20898.83,
-      "trade_id": 113,
+      "equity": -3498.79,
+      "trade_id": 114,
       "result": "LOSS",
       "pnl": -352.29
     },
     {
       "time": "2026-04-21 15:00 UTC",
-      "equity": 20513.54,
-      "trade_id": 114,
+      "equity": -3884.08,
+      "trade_id": 115,
       "result": "LOSS",
       "pnl": -385.29
     },
     {
       "time": "2026-04-21 15:00 UTC",
-      "equity": 20116.15,
-      "trade_id": 115,
+      "equity": -4281.47,
+      "trade_id": 116,
       "result": "LOSS",
       "pnl": -397.39
     },
     {
       "time": "2026-04-21 15:00 UTC",
-      "equity": 19705.26,
-      "trade_id": 116,
+      "equity": -4692.36,
+      "trade_id": 117,
       "result": "LOSS",
       "pnl": -410.89
     },
     {
       "time": "2026-04-21 19:00 UTC",
-      "equity": 20302.12,
-      "trade_id": 117,
+      "equity": -4095.5,
+      "trade_id": 118,
       "result": "WIN",
       "pnl": 596.86
     },
     {
-      "time": "2026-04-26 18:00 UTC",
-      "equity": 20693.83,
-      "trade_id": 118,
-      "result": "WIN",
-      "pnl": 391.71
-    },
-    {
       "time": "2026-05-01 02:00 UTC",
-      "equity": 21111.83,
+      "equity": -3677.5,
       "trade_id": 119,
       "result": "WIN",
       "pnl": 418.0
     },
     {
       "time": "2026-05-01 03:00 UTC",
-      "equity": 21534.54,
+      "equity": -3254.79,
       "trade_id": 120,
       "result": "WIN",
       "pnl": 422.71
     },
     {
       "time": "2026-05-05 10:00 UTC",
-      "equity": 21306.86,
+      "equity": -3482.47,
       "trade_id": 121,
       "result": "LOSS",
       "pnl": -227.68
     },
     {
       "time": "2026-05-05 18:00 UTC",
-      "equity": 21633.57,
+      "equity": -3155.76,
       "trade_id": 122,
       "result": "WIN",
       "pnl": 326.71
     },
     {
       "time": "2026-05-05 18:00 UTC",
-      "equity": 21965.57,
+      "equity": -2823.76,
       "trade_id": 123,
       "result": "WIN",
       "pnl": 332.0
     },
     {
       "time": "2026-05-05 23:00 UTC",
-      "equity": 21684.64,
+      "equity": -3104.69,
       "trade_id": 124,
       "result": "LOSS",
       "pnl": -280.93
     },
     {
       "time": "2026-05-06 01:00 UTC",
-      "equity": 21401.35,
+      "equity": -3387.98,
       "trade_id": 125,
       "result": "LOSS",
       "pnl": -283.29
     },
     {
       "time": "2026-05-06 21:00 UTC",
-      "equity": 21058.28,
+      "equity": -3731.05,
       "trade_id": 126,
       "result": "LOSS",
       "pnl": -343.07
     },
     {
       "time": "2026-05-07 02:00 UTC",
-      "equity": 20701.39,
+      "equity": -4087.94,
       "trade_id": 127,
       "result": "LOSS",
       "pnl": -356.89
     },
     {
       "time": "2026-05-07 02:00 UTC",
-      "equity": 20358.42,
+      "equity": -4430.91,
       "trade_id": 128,
       "result": "LOSS",
       "pnl": -342.97
     },
     {
       "time": "2026-05-08 09:00 UTC",
-      "equity": 20918.56,
+      "equity": -3870.77,
       "trade_id": 129,
       "result": "WIN",
       "pnl": 560.14
     },
     {
       "time": "2026-05-12 11:00 UTC",
-      "equity": 20612.24,
+      "equity": -4177.09,
       "trade_id": 130,
       "result": "LOSS",
       "pnl": -306.32
     },
     {
       "time": "2026-05-12 11:00 UTC",
-      "equity": 20304.42,
+      "equity": -4484.91,
       "trade_id": 131,
       "result": "LOSS",
       "pnl": -307.82
     },
     {
       "time": "2026-05-12 15:00 UTC",
-      "equity": 20718.56,
+      "equity": -4070.77,
       "trade_id": 132,
       "result": "WIN",
       "pnl": 414.14
     },
     {
       "time": "2026-05-12 15:00 UTC",
-      "equity": 21130.99,
+      "equity": -3658.34,
       "trade_id": 133,
       "result": "WIN",
       "pnl": 412.43
     },
     {
       "time": "2026-05-12 16:00 UTC",
-      "equity": 21537.85,
+      "equity": -3251.48,
       "trade_id": 134,
       "result": "WIN",
       "pnl": 406.86
     },
     {
       "time": "2026-05-14 03:00 UTC",
-      "equity": 21842.14,
+      "equity": -2947.19,
       "trade_id": 135,
       "result": "WIN",
       "pnl": 304.29
     },
     {
       "time": "2026-05-14 00:00 UTC",
-      "equity": 22171.28,
+      "equity": -2618.05,
       "trade_id": 136,
       "result": "WIN",
       "pnl": 329.14
     },
     {
       "time": "2026-05-14 03:00 UTC",
-      "equity": 22507.14,
+      "equity": -2282.19,
       "trade_id": 137,
       "result": "WIN",
       "pnl": 335.86
     },
     {
       "time": "2026-05-14 20:00 UTC",
-      "equity": 22232.85,
+      "equity": -2556.48,
       "trade_id": 138,
       "result": "LOSS",
       "pnl": -274.29
     },
     {
       "time": "2026-05-15 01:00 UTC",
-      "equity": 21934.89,
+      "equity": -2854.44,
       "trade_id": 139,
       "result": "LOSS",
       "pnl": -297.96
     },
     {
       "time": "2026-05-20 21:00 UTC",
-      "equity": 21628.57,
+      "equity": -3160.76,
       "trade_id": 140,
       "result": "LOSS",
       "pnl": -306.32
     },
     {
       "time": "2026-05-20 21:00 UTC",
-      "equity": 21327.82,
+      "equity": -3461.51,
       "trade_id": 141,
       "result": "LOSS",
       "pnl": -300.75
     },
     {
       "time": "2026-05-21 08:00 UTC",
-      "equity": 21732.11,
+      "equity": -3057.22,
       "trade_id": 142,
       "result": "WIN",
       "pnl": 404.29
     },
     {
       "time": "2026-05-21 06:00 UTC",
-      "equity": 22123.4,
+      "equity": -2665.93,
       "trade_id": 143,
       "result": "WIN",
       "pnl": 391.29
     },
     {
       "time": "2026-05-21 06:00 UTC",
-      "equity": 22502.11,
+      "equity": -2287.22,
       "trade_id": 144,
       "result": "WIN",
       "pnl": 378.71
     },
     {
       "time": "2026-05-20 21:00 UTC",
-      "equity": 22218.4,
+      "equity": -2570.93,
       "trade_id": 145,
       "result": "LOSS",
       "pnl": -283.71
     },
     {
       "time": "2026-05-21 06:00 UTC",
-      "equity": 22595.69,
+      "equity": -2193.64,
       "trade_id": 146,
       "result": "WIN",
       "pnl": 377.29
     },
     {
       "time": "2026-05-21 06:00 UTC",
-      "equity": 22968.4,
+      "equity": -1820.93,
       "trade_id": 147,
       "result": "WIN",
       "pnl": 372.71
     },
     {
       "time": "2026-05-21 01:00 UTC",
-      "equity": 23367.54,
+      "equity": -1421.79,
       "trade_id": 148,
       "result": "WIN",
       "pnl": 399.14
@@ -1156,25 +1156,25 @@
   ],
   "result": {
     "total_trades": 148,
-    "wins": 78,
-    "losses": 70,
-    "win_rate": 52.7,
-    "gross_profit": 56138.28,
-    "gross_loss": 32770.74,
-    "net_pnl": 23367.54,
-    "avg_profit": 719.72,
-    "avg_loss": 468.15,
-    "profit_factor": 1.71,
-    "expectancy": 157.89,
-    "sharpe_ratio": 3.48,
+    "wins": 70,
+    "losses": 78,
+    "win_rate": 47.3,
+    "gross_profit": 42949.71,
+    "gross_loss": 44371.5,
+    "net_pnl": -1421.79,
+    "avg_profit": 613.57,
+    "avg_loss": 568.87,
+    "profit_factor": 0.97,
+    "expectancy": -9.61,
+    "sharpe_ratio": -0.22,
     "avg_rr": 1.0,
-    "avg_holding_minutes": 958.0,
+    "avg_holding_minutes": 828.2,
     "min_holding_minutes": 60.0,
-    "max_holding_minutes": 4920.0,
-    "max_drawdown_usd": -7919.36,
-    "max_drawdown_pct": 60.81,
-    "peak_equity": 23367.54,
-    "current_equity": 23367.54,
+    "max_holding_minutes": 3480.0,
+    "max_drawdown_usd": -20721.28,
+    "max_drawdown_pct": 1002.81,
+    "peak_equity": 2066.32,
+    "current_equity": -1421.79,
     "current_streak": 3,
     "current_streak_type": "WIN",
     "max_consecutive_wins": 9,
@@ -1183,152 +1183,152 @@
     "by_session": [
       {
         "key": "London + New York",
-        "trades": 41,
-        "wins": 25,
-        "losses": 16,
-        "win_rate": 61.0,
-        "net_pnl": 14789.7
-      },
-      {
-        "key": "New York",
-        "trades": 41,
-        "wins": 20,
-        "losses": 21,
-        "win_rate": 48.8,
-        "net_pnl": 6514.01
+        "trades": 36,
+        "wins": 19,
+        "losses": 17,
+        "win_rate": 52.8,
+        "net_pnl": 2520.84
       },
       {
         "key": "London",
-        "trades": 66,
+        "trades": 69,
         "wins": 33,
-        "losses": 33,
-        "win_rate": 50.0,
-        "net_pnl": 2063.83
+        "losses": 36,
+        "win_rate": 47.8,
+        "net_pnl": -964.02
+      },
+      {
+        "key": "New York",
+        "trades": 43,
+        "wins": 18,
+        "losses": 25,
+        "win_rate": 41.9,
+        "net_pnl": -2978.61
       }
     ],
-    "best_hour": "14:00 UTC",
+    "best_hour": "10:00 UTC",
     "by_hour": [
       {
+        "key": 10,
+        "trades": 15,
+        "wins": 9,
+        "losses": 6,
+        "win_rate": 60.0,
+        "net_pnl": 2751.43
+      },
+      {
         "key": 14,
-        "trades": 11,
-        "wins": 8,
+        "trades": 9,
+        "wins": 6,
         "losses": 3,
-        "win_rate": 72.7,
-        "net_pnl": 4896.1
+        "win_rate": 66.7,
+        "net_pnl": 1945.1
       },
       {
         "key": 19,
-        "trades": 10,
-        "wins": 6,
-        "losses": 4,
-        "win_rate": 60.0,
-        "net_pnl": 4150.18
-      },
-      {
-        "key": 15,
-        "trades": 10,
-        "wins": 6,
-        "losses": 4,
-        "win_rate": 60.0,
-        "net_pnl": 3956.57
-      },
-      {
-        "key": 16,
-        "trades": 10,
-        "wins": 6,
-        "losses": 4,
-        "win_rate": 60.0,
-        "net_pnl": 3410.91
-      },
-      {
-        "key": 13,
-        "trades": 10,
-        "wins": 5,
-        "losses": 5,
-        "win_rate": 50.0,
-        "net_pnl": 2526.12
-      },
-      {
-        "key": 11,
-        "trades": 11,
-        "wins": 6,
-        "losses": 5,
-        "win_rate": 54.5,
-        "net_pnl": 2231.72
-      },
-      {
-        "key": 18,
-        "trades": 11,
-        "wins": 6,
-        "losses": 5,
-        "win_rate": 54.5,
-        "net_pnl": 1850.87
-      },
-      {
-        "key": 12,
-        "trades": 10,
-        "wins": 6,
-        "losses": 4,
-        "win_rate": 60.0,
-        "net_pnl": 1658.77
-      },
-      {
-        "key": 21,
         "trades": 9,
         "wins": 5,
         "losses": 4,
         "win_rate": 55.6,
-        "net_pnl": 1305.21
+        "net_pnl": 1581.86
       },
       {
-        "key": 10,
-        "trades": 17,
-        "wins": 9,
-        "losses": 8,
-        "win_rate": 52.9,
-        "net_pnl": 603.85
+        "key": 15,
+        "trades": 9,
+        "wins": 5,
+        "losses": 4,
+        "win_rate": 55.6,
+        "net_pnl": 1420.53
+      },
+      {
+        "key": 16,
+        "trades": 8,
+        "wins": 4,
+        "losses": 4,
+        "win_rate": 50.0,
+        "net_pnl": 702.16
+      },
+      {
+        "key": 11,
+        "trades": 11,
+        "wins": 5,
+        "losses": 6,
+        "win_rate": 45.5,
+        "net_pnl": 554.68
+      },
+      {
+        "key": 18,
+        "trades": 12,
+        "wins": 6,
+        "losses": 6,
+        "win_rate": 50.0,
+        "net_pnl": -276.23
+      },
+      {
+        "key": 12,
+        "trades": 12,
+        "wins": 6,
+        "losses": 6,
+        "win_rate": 50.0,
+        "net_pnl": -739.09
+      },
+      {
+        "key": 21,
+        "trades": 10,
+        "wins": 4,
+        "losses": 6,
+        "win_rate": 40.0,
+        "net_pnl": -1364.04
       },
       {
         "key": 9,
-        "trades": 13,
+        "trades": 14,
         "wins": 6,
-        "losses": 7,
-        "win_rate": 46.2,
-        "net_pnl": -519.33
+        "losses": 8,
+        "win_rate": 42.9,
+        "net_pnl": -1431.33
       },
       {
-        "key": 20,
-        "trades": 11,
-        "wins": 3,
-        "losses": 8,
-        "win_rate": 27.3,
-        "net_pnl": -792.25
+        "key": 13,
+        "trades": 10,
+        "wins": 4,
+        "losses": 6,
+        "win_rate": 40.0,
+        "net_pnl": -1546.95
       },
       {
         "key": 8,
-        "trades": 15,
-        "wins": 6,
+        "trades": 17,
+        "wins": 7,
+        "losses": 10,
+        "win_rate": 41.2,
+        "net_pnl": -2099.71
+      },
+      {
+        "key": 20,
+        "trades": 12,
+        "wins": 3,
         "losses": 9,
-        "win_rate": 40.0,
-        "net_pnl": -1911.18
+        "win_rate": 25.0,
+        "net_pnl": -2920.2
       }
     ],
     "by_signal": [
       {
         "key": "BUY",
-        "trades": 81,
-        "wins": 48,
-        "losses": 33,
-        "win_rate": 59.3,
-        "net_pnl": 22969.54
+        "trades": 78,
+        "wins": 41,
+        "losses": 37,
+        "win_rate": 52.6,
+        "net_pnl": 1683.38
       },
       {
         "key": "SELL",
-        "trades": 67,
-        "wins": 30,
-        "losses": 37,
-        "win_rate": 44.8,
-        "net_pnl": 398.0
+        "trades": 70,
+        "wins": 29,
+        "losses": 41,
+        "win_rate": 41.4,
+        "net_pnl": -3105.17
       }
     ],
     "best_regime": "Unknown",
@@ -1336,26 +1336,26 @@
       {
         "key": "Unknown",
         "trades": 148,
-        "wins": 78,
-        "losses": 70,
-        "win_rate": 52.7,
-        "net_pnl": 23367.54
+        "wins": 70,
+        "losses": 78,
+        "win_rate": 47.3,
+        "net_pnl": -1421.79
       }
     ],
     "by_strategy": [
       {
         "key": "Unknown",
         "trades": 148,
-        "wins": 78,
-        "losses": 70,
-        "win_rate": 52.7,
-        "net_pnl": 23367.54
+        "wins": 70,
+        "losses": 78,
+        "win_rate": 47.3,
+        "net_pnl": -1421.79
       }
     ],
     "by_week": [
       {
         "key": "2025-W49",
-        "net_pnl": -1328.03,
+        "net_pnl": -1327.17,
         "trades": 2,
         "wins": 0,
         "losses": 2,
@@ -1363,11 +1363,11 @@
       },
       {
         "key": "2025-W51",
-        "net_pnl": -523.39,
+        "net_pnl": -1860.31,
         "trades": 5,
-        "wins": 1,
-        "losses": 4,
-        "win_rate": 20.0
+        "wins": 0,
+        "losses": 5,
+        "win_rate": 0.0
       },
       {
         "key": "2026-W01",
@@ -1395,23 +1395,23 @@
       },
       {
         "key": "2026-W05",
-        "net_pnl": 2960.56,
-        "trades": 2,
+        "net_pnl": -3728.91,
+        "trades": 6,
         "wins": 2,
-        "losses": 0,
-        "win_rate": 100.0
+        "losses": 4,
+        "win_rate": 33.3
       },
       {
         "key": "2026-W06",
-        "net_pnl": 4386.96,
-        "trades": 20,
-        "wins": 8,
-        "losses": 12,
-        "win_rate": 40.0
+        "net_pnl": -11274.28,
+        "trades": 18,
+        "wins": 3,
+        "losses": 15,
+        "win_rate": 16.7
       },
       {
         "key": "2026-W07",
-        "net_pnl": 2915.88,
+        "net_pnl": 2844.32,
         "trades": 12,
         "wins": 7,
         "losses": 5,
@@ -1419,11 +1419,11 @@
       },
       {
         "key": "2026-W08",
-        "net_pnl": 1029.34,
-        "trades": 9,
-        "wins": 5,
+        "net_pnl": 390.05,
+        "trades": 8,
+        "wins": 4,
         "losses": 4,
-        "win_rate": 55.6
+        "win_rate": 50.0
       },
       {
         "key": "2026-W09",
@@ -1483,11 +1483,11 @@
       },
       {
         "key": "2026-W17",
-        "net_pnl": -1451.29,
-        "trades": 9,
-        "wins": 2,
+        "net_pnl": -1843.0,
+        "trades": 8,
+        "wins": 1,
         "losses": 7,
-        "win_rate": 22.2
+        "win_rate": 12.5
       },
       {
         "key": "2026-W18",
@@ -1525,27 +1525,27 @@
     "by_month": [
       {
         "key": "2025-12",
-        "net_pnl": 235.01,
+        "net_pnl": -1101.05,
         "trades": 19,
-        "wins": 8,
-        "losses": 11,
-        "win_rate": 42.1
+        "wins": 7,
+        "losses": 12,
+        "win_rate": 36.8
       },
       {
         "key": "2026-01",
-        "net_pnl": 3167.37,
-        "trades": 7,
+        "net_pnl": -1769.78,
+        "trades": 10,
         "wins": 4,
-        "losses": 3,
-        "win_rate": 57.1
+        "losses": 6,
+        "win_rate": 40.0
       },
       {
         "key": "2026-02",
-        "net_pnl": 9443.75,
-        "trades": 43,
-        "wins": 22,
-        "losses": 21,
-        "win_rate": 51.2
+        "net_pnl": -8680.66,
+        "trades": 41,
+        "wins": 16,
+        "losses": 25,
+        "win_rate": 39.0
       },
       {
         "key": "2026-03",
@@ -1557,11 +1557,11 @@
       },
       {
         "key": "2026-04",
-        "net_pnl": 1877.81,
-        "trades": 25,
-        "wins": 12,
+        "net_pnl": 1486.1,
+        "trades": 24,
+        "wins": 11,
         "losses": 13,
-        "win_rate": 48.0
+        "win_rate": 45.8
       },
       {
         "key": "2026-05",
@@ -1575,1036 +1575,1036 @@
     "equity_curve": [
       {
         "time": "2025-12-02 05:00 UTC",
-        "equity": -667.39,
+        "equity": -666.96,
         "trade_id": 1,
         "result": "LOSS",
-        "pnl": -667.39
+        "pnl": -666.96
       },
       {
         "time": "2025-12-02 05:00 UTC",
-        "equity": -1328.03,
+        "equity": -1327.17,
         "trade_id": 2,
         "result": "LOSS",
-        "pnl": -660.64
+        "pnl": -660.21
       },
       {
-        "time": "2025-12-15 22:00 UTC",
-        "equity": -1541.67,
+        "time": "2025-12-16 00:00 UTC",
+        "equity": -1736.67,
         "trade_id": 3,
         "result": "LOSS",
-        "pnl": -213.64
+        "pnl": -409.5
       },
       {
-        "time": "2025-12-15 21:00 UTC",
-        "equity": -1745.13,
+        "time": "2025-12-16 00:00 UTC",
+        "equity": -2107.7,
         "trade_id": 4,
         "result": "LOSS",
-        "pnl": -203.46
+        "pnl": -371.03
       },
       {
-        "time": "2025-12-15 21:00 UTC",
-        "equity": -1949.99,
+        "time": "2025-12-16 00:00 UTC",
+        "equity": -2480.13,
         "trade_id": 5,
         "result": "LOSS",
-        "pnl": -204.86
+        "pnl": -372.43
       },
       {
-        "time": "2025-12-15 21:00 UTC",
-        "equity": -2163.85,
+        "time": "2025-12-16 00:00 UTC",
+        "equity": -2835.84,
         "trade_id": 6,
         "result": "LOSS",
-        "pnl": -213.86
+        "pnl": -355.71
       },
       {
-        "time": "2025-12-16 09:00 UTC",
-        "equity": -1851.42,
+        "time": "2025-12-16 00:00 UTC",
+        "equity": -3187.48,
         "trade_id": 7,
-        "result": "WIN",
-        "pnl": 312.43
+        "result": "LOSS",
+        "pnl": -351.64
       },
       {
         "time": "2025-12-29 09:00 UTC",
-        "equity": -2294.67,
+        "equity": -3630.73,
         "trade_id": 8,
         "result": "LOSS",
         "pnl": -443.25
       },
       {
         "time": "2025-12-29 10:00 UTC",
-        "equity": -2742.1,
+        "equity": -4078.16,
         "trade_id": 9,
         "result": "LOSS",
         "pnl": -447.43
       },
       {
         "time": "2025-12-30 07:00 UTC",
-        "equity": -2092.38,
+        "equity": -3428.44,
         "trade_id": 10,
         "result": "WIN",
         "pnl": 649.72
       },
       {
         "time": "2025-12-31 00:00 UTC",
-        "equity": -2583.31,
+        "equity": -3919.37,
         "trade_id": 11,
         "result": "LOSS",
         "pnl": -490.93
       },
       {
         "time": "2025-12-30 07:00 UTC",
-        "equity": -1904.17,
+        "equity": -3240.23,
         "trade_id": 12,
         "result": "WIN",
         "pnl": 679.14
       },
       {
         "time": "2025-12-30 07:00 UTC",
-        "equity": -1223.6,
+        "equity": -2559.66,
         "trade_id": 13,
         "result": "WIN",
         "pnl": 680.57
       },
       {
         "time": "2025-12-31 00:00 UTC",
-        "equity": -1727.82,
+        "equity": -3063.88,
         "trade_id": 14,
         "result": "LOSS",
         "pnl": -504.22
       },
       {
         "time": "2025-12-30 07:00 UTC",
-        "equity": -1084.82,
+        "equity": -2420.88,
         "trade_id": 15,
         "result": "WIN",
         "pnl": 643.0
       },
       {
         "time": "2025-12-30 07:00 UTC",
-        "equity": -478.39,
+        "equity": -1814.45,
         "trade_id": 16,
         "result": "WIN",
         "pnl": 606.43
       },
       {
         "time": "2025-12-30 08:00 UTC",
-        "equity": 108.61,
+        "equity": -1227.45,
         "trade_id": 17,
         "result": "WIN",
         "pnl": 587.0
       },
       {
         "time": "2025-12-30 07:00 UTC",
-        "equity": 694.33,
+        "equity": -641.73,
         "trade_id": 18,
         "result": "WIN",
         "pnl": 585.72
       },
       {
         "time": "2025-12-31 00:00 UTC",
-        "equity": 235.01,
+        "equity": -1101.05,
         "trade_id": 19,
         "result": "LOSS",
         "pnl": -459.32
       },
       {
         "time": "2026-01-05 10:00 UTC",
-        "equity": -29.85,
+        "equity": -1365.91,
         "trade_id": 20,
         "result": "LOSS",
         "pnl": -264.86
       },
       {
         "time": "2026-01-05 22:00 UTC",
-        "equity": -293.53,
+        "equity": -1629.59,
         "trade_id": 21,
         "result": "LOSS",
         "pnl": -263.68
       },
       {
         "time": "2026-01-06 00:00 UTC",
-        "equity": -548.32,
+        "equity": -1884.38,
         "trade_id": 22,
         "result": "LOSS",
         "pnl": -254.79
       },
       {
         "time": "2026-01-08 10:00 UTC",
-        "equity": -234.75,
+        "equity": -1570.81,
         "trade_id": 23,
         "result": "WIN",
         "pnl": 313.57
       },
       {
         "time": "2026-01-22 10:00 UTC",
-        "equity": 441.82,
+        "equity": -894.24,
         "trade_id": 24,
         "result": "WIN",
         "pnl": 676.57
       },
       {
         "time": "2026-01-29 12:00 UTC",
-        "equity": 1856.67,
+        "equity": 520.61,
         "trade_id": 25,
         "result": "WIN",
         "pnl": 1414.85
       },
       {
         "time": "2026-01-29 16:00 UTC",
-        "equity": 3402.38,
+        "equity": 2066.32,
         "trade_id": 26,
         "result": "WIN",
         "pnl": 1545.71
       },
       {
-        "time": "2026-02-02 13:00 UTC",
-        "equity": 1888.45,
+        "time": "2026-01-30 12:00 UTC",
+        "equity": 450.82,
         "trade_id": 27,
         "result": "LOSS",
-        "pnl": -1513.93
+        "pnl": -1615.5
       },
       {
-        "time": "2026-02-02 13:00 UTC",
-        "equity": 330.91,
+        "time": "2026-01-30 12:00 UTC",
+        "equity": -1208.29,
         "trade_id": 28,
         "result": "LOSS",
-        "pnl": -1557.54
+        "pnl": -1659.11
       },
       {
-        "time": "2026-02-02 13:00 UTC",
-        "equity": -1187.2,
+        "time": "2026-01-30 13:00 UTC",
+        "equity": -2870.83,
         "trade_id": 29,
         "result": "LOSS",
-        "pnl": -1518.11
+        "pnl": -1662.54
       },
       {
-        "time": "2026-02-03 01:00 UTC",
-        "equity": 1125.09,
+        "time": "2026-02-01 18:00 UTC",
+        "equity": -4623.15,
         "trade_id": 30,
-        "result": "WIN",
-        "pnl": 2312.29
+        "result": "LOSS",
+        "pnl": -1752.32
       },
       {
-        "time": "2026-02-03 02:00 UTC",
-        "equity": 3436.8,
+        "time": "2026-02-02 00:00 UTC",
+        "equity": -6564.79,
         "trade_id": 31,
-        "result": "WIN",
-        "pnl": 2311.71
+        "result": "LOSS",
+        "pnl": -1941.64
       },
       {
-        "time": "2026-02-03 01:00 UTC",
-        "equity": 5768.51,
+        "time": "2026-02-02 00:00 UTC",
+        "equity": -8533.43,
         "trade_id": 32,
-        "result": "WIN",
-        "pnl": 2331.71
+        "result": "LOSS",
+        "pnl": -1968.64
       },
       {
-        "time": "2026-02-03 01:00 UTC",
-        "equity": 8077.08,
+        "time": "2026-02-02 00:00 UTC",
+        "equity": -10521.15,
         "trade_id": 33,
-        "result": "WIN",
-        "pnl": 2308.57
+        "result": "LOSS",
+        "pnl": -1987.72
       },
       {
         "time": "2026-02-03 20:00 UTC",
-        "equity": 10459.94,
+        "equity": -11353.11,
         "trade_id": 34,
-        "result": "WIN",
-        "pnl": 2382.86
+        "result": "LOSS",
+        "pnl": -831.96
+      },
+      {
+        "time": "2026-02-03 19:00 UTC",
+        "equity": -12163.54,
+        "trade_id": 35,
+        "result": "LOSS",
+        "pnl": -810.43
+      },
+      {
+        "time": "2026-02-03 20:00 UTC",
+        "equity": -12889.11,
+        "trade_id": 36,
+        "result": "LOSS",
+        "pnl": -725.57
+      },
+      {
+        "time": "2026-02-03 19:00 UTC",
+        "equity": -13615.97,
+        "trade_id": 37,
+        "result": "LOSS",
+        "pnl": -726.86
       },
       {
         "time": "2026-02-04 10:00 UTC",
-        "equity": 11592.37,
-        "trade_id": 35,
+        "equity": -12483.54,
+        "trade_id": 38,
         "result": "WIN",
         "pnl": 1132.43
       },
       {
         "time": "2026-02-04 10:00 UTC",
-        "equity": 12717.66,
-        "trade_id": 36,
+        "equity": -11358.25,
+        "trade_id": 39,
         "result": "WIN",
         "pnl": 1125.29
       },
       {
-        "time": "2026-02-04 11:00 UTC",
-        "equity": 12079.73,
-        "trade_id": 37,
-        "result": "LOSS",
-        "pnl": -637.93
-      },
-      {
-        "time": "2026-02-04 18:00 UTC",
-        "equity": 13022.73,
-        "trade_id": 38,
+        "time": "2026-02-04 09:00 UTC",
+        "equity": -10613.25,
+        "trade_id": 40,
         "result": "WIN",
-        "pnl": 943.0
+        "pnl": 745.0
       },
       {
         "time": "2026-02-08 18:00 UTC",
-        "equity": 12185.73,
-        "trade_id": 39,
+        "equity": -11450.25,
+        "trade_id": 41,
         "result": "LOSS",
         "pnl": -837.0
       },
       {
         "time": "2026-02-08 18:00 UTC",
-        "equity": 11406.8,
-        "trade_id": 40,
+        "equity": -12229.18,
+        "trade_id": 42,
         "result": "LOSS",
         "pnl": -778.93
       },
       {
         "time": "2026-02-08 18:00 UTC",
-        "equity": 10696.12,
-        "trade_id": 41,
-        "result": "LOSS",
-        "pnl": -710.68
-      },
-      {
-        "time": "2026-02-08 18:00 UTC",
-        "equity": 10041.91,
-        "trade_id": 42,
-        "result": "LOSS",
-        "pnl": -654.21
-      },
-      {
-        "time": "2026-02-08 18:00 UTC",
-        "equity": 9408.05,
+        "equity": -12948.32,
         "trade_id": 43,
         "result": "LOSS",
-        "pnl": -633.86
+        "pnl": -719.14
       },
       {
         "time": "2026-02-08 18:00 UTC",
-        "equity": 8771.3,
+        "equity": -13611.0,
         "trade_id": 44,
         "result": "LOSS",
-        "pnl": -636.75
+        "pnl": -662.68
       },
       {
         "time": "2026-02-08 18:00 UTC",
-        "equity": 8278.66,
+        "equity": -14253.32,
         "trade_id": 45,
         "result": "LOSS",
-        "pnl": -492.64
+        "pnl": -642.32
       },
       {
         "time": "2026-02-08 18:00 UTC",
-        "equity": 7789.34,
+        "equity": -14898.53,
         "trade_id": 46,
         "result": "LOSS",
-        "pnl": -489.32
+        "pnl": -645.21
+      },
+      {
+        "time": "2026-02-08 18:00 UTC",
+        "equity": -15399.64,
+        "trade_id": 47,
+        "result": "LOSS",
+        "pnl": -501.11
+      },
+      {
+        "time": "2026-02-08 18:00 UTC",
+        "equity": -15897.43,
+        "trade_id": 48,
+        "result": "LOSS",
+        "pnl": -497.79
       },
       {
         "time": "2026-02-09 15:00 UTC",
-        "equity": 7272.8,
-        "trade_id": 47,
+        "equity": -16431.86,
+        "trade_id": 49,
         "result": "LOSS",
-        "pnl": -516.54
+        "pnl": -534.43
       },
       {
         "time": "2026-02-09 11:00 UTC",
-        "equity": 6755.62,
-        "trade_id": 48,
+        "equity": -16966.93,
+        "trade_id": 50,
         "result": "LOSS",
-        "pnl": -517.18
+        "pnl": -535.07
       },
       {
         "time": "2026-02-09 00:00 UTC",
-        "equity": 6197.62,
-        "trade_id": 49,
+        "equity": -17542.82,
+        "trade_id": 51,
         "result": "LOSS",
-        "pnl": -558.0
+        "pnl": -575.89
       },
       {
-        "time": "2026-02-09 10:00 UTC",
-        "equity": 5623.76,
-        "trade_id": 50,
+        "time": "2026-02-09 11:00 UTC",
+        "equity": -18134.57,
+        "trade_id": 52,
         "result": "LOSS",
-        "pnl": -573.86
+        "pnl": -591.75
       },
       {
         "time": "2026-02-12 18:00 UTC",
-        "equity": 5103.37,
-        "trade_id": 51,
+        "equity": -18654.96,
+        "trade_id": 53,
         "result": "LOSS",
         "pnl": -520.39
       },
       {
         "time": "2026-02-13 09:00 UTC",
-        "equity": 5831.8,
-        "trade_id": 52,
+        "equity": -17926.53,
+        "trade_id": 54,
         "result": "WIN",
         "pnl": 728.43
       },
       {
         "time": "2026-02-13 09:00 UTC",
-        "equity": 6598.23,
-        "trade_id": 53,
+        "equity": -17160.1,
+        "trade_id": 55,
         "result": "WIN",
         "pnl": 766.43
       },
       {
         "time": "2026-02-13 11:00 UTC",
-        "equity": 7389.8,
-        "trade_id": 54,
+        "equity": -16368.53,
+        "trade_id": 56,
         "result": "WIN",
         "pnl": 791.57
       },
       {
         "time": "2026-02-12 23:00 UTC",
-        "equity": 8193.51,
-        "trade_id": 55,
+        "equity": -15564.82,
+        "trade_id": 57,
         "result": "WIN",
         "pnl": 803.71
       },
       {
         "time": "2026-02-13 08:00 UTC",
-        "equity": 8999.22,
-        "trade_id": 56,
+        "equity": -14759.11,
+        "trade_id": 58,
         "result": "WIN",
         "pnl": 805.71
       },
       {
         "time": "2026-02-13 08:00 UTC",
-        "equity": 9837.65,
-        "trade_id": 57,
+        "equity": -13920.68,
+        "trade_id": 59,
         "result": "WIN",
         "pnl": 838.43
       },
       {
         "time": "2026-02-13 09:00 UTC",
-        "equity": 10705.22,
-        "trade_id": 58,
+        "equity": -13053.11,
+        "trade_id": 60,
         "result": "WIN",
         "pnl": 867.57
       },
       {
-        "time": "2026-02-17 00:00 UTC",
-        "equity": 11344.51,
-        "trade_id": 59,
-        "result": "WIN",
-        "pnl": 639.29
-      },
-      {
         "time": "2026-02-18 09:00 UTC",
-        "equity": 11063.8,
-        "trade_id": 60,
+        "equity": -13333.82,
+        "trade_id": 61,
         "result": "LOSS",
         "pnl": -280.71
       },
       {
         "time": "2026-02-18 18:00 UTC",
-        "equity": 11463.09,
-        "trade_id": 61,
+        "equity": -12934.53,
+        "trade_id": 62,
         "result": "WIN",
         "pnl": 399.29
       },
       {
         "time": "2026-02-18 18:00 UTC",
-        "equity": 11859.52,
-        "trade_id": 62,
+        "equity": -12538.1,
+        "trade_id": 63,
         "result": "WIN",
         "pnl": 396.43
       },
       {
         "time": "2026-02-18 18:00 UTC",
-        "equity": 12254.81,
-        "trade_id": 63,
+        "equity": -12142.81,
+        "trade_id": 64,
         "result": "WIN",
         "pnl": 395.29
       },
       {
         "time": "2026-02-18 18:00 UTC",
-        "equity": 12636.81,
-        "trade_id": 64,
+        "equity": -11760.81,
+        "trade_id": 65,
         "result": "WIN",
         "pnl": 382.0
       },
       {
         "time": "2026-02-19 01:00 UTC",
-        "equity": 12352.24,
-        "trade_id": 65,
+        "equity": -12045.38,
+        "trade_id": 66,
         "result": "LOSS",
         "pnl": -284.57
       },
       {
         "time": "2026-02-19 01:00 UTC",
-        "equity": 12052.45,
-        "trade_id": 66,
+        "equity": -12345.17,
+        "trade_id": 67,
         "result": "LOSS",
         "pnl": -299.79
       },
       {
         "time": "2026-02-19 01:00 UTC",
-        "equity": 11734.56,
-        "trade_id": 67,
+        "equity": -12663.06,
+        "trade_id": 68,
         "result": "LOSS",
         "pnl": -317.89
       },
       {
         "time": "2026-02-24 13:00 UTC",
-        "equity": 12271.13,
-        "trade_id": 68,
+        "equity": -12126.49,
+        "trade_id": 69,
         "result": "WIN",
         "pnl": 536.57
       },
       {
         "time": "2026-02-24 20:00 UTC",
-        "equity": 12846.13,
-        "trade_id": 69,
+        "equity": -11551.49,
+        "trade_id": 70,
         "result": "WIN",
         "pnl": 575.0
       },
       {
         "time": "2026-03-03 04:00 UTC",
-        "equity": 12348.67,
-        "trade_id": 70,
+        "equity": -12048.95,
+        "trade_id": 71,
         "result": "LOSS",
         "pnl": -497.46
       },
       {
         "time": "2026-03-03 09:00 UTC",
-        "equity": 11457.13,
-        "trade_id": 71,
+        "equity": -12940.49,
+        "trade_id": 72,
         "result": "LOSS",
         "pnl": -891.54
       },
       {
         "time": "2026-03-03 20:00 UTC",
-        "equity": 12837.27,
-        "trade_id": 72,
+        "equity": -11560.35,
+        "trade_id": 73,
         "result": "WIN",
         "pnl": 1380.14
       },
       {
         "time": "2026-03-10 09:00 UTC",
-        "equity": 12394.55,
-        "trade_id": 73,
+        "equity": -12003.07,
+        "trade_id": 74,
         "result": "LOSS",
         "pnl": -442.72
       },
       {
         "time": "2026-03-11 09:00 UTC",
-        "equity": 12865.98,
-        "trade_id": 74,
+        "equity": -11531.64,
+        "trade_id": 75,
         "result": "WIN",
         "pnl": 471.43
       },
       {
         "time": "2026-03-11 09:00 UTC",
-        "equity": 13357.55,
-        "trade_id": 75,
+        "equity": -11040.07,
+        "trade_id": 76,
         "result": "WIN",
         "pnl": 491.57
       },
       {
         "time": "2026-03-10 14:00 UTC",
-        "equity": 13798.69,
-        "trade_id": 76,
+        "equity": -10598.93,
+        "trade_id": 77,
         "result": "WIN",
         "pnl": 441.14
       },
       {
         "time": "2026-03-10 14:00 UTC",
-        "equity": 14229.83,
-        "trade_id": 77,
+        "equity": -10167.79,
+        "trade_id": 78,
         "result": "WIN",
         "pnl": 431.14
       },
       {
         "time": "2026-03-11 18:00 UTC",
-        "equity": 13899.94,
-        "trade_id": 78,
+        "equity": -10497.68,
+        "trade_id": 79,
         "result": "LOSS",
         "pnl": -329.89
       },
       {
         "time": "2026-03-11 18:00 UTC",
-        "equity": 13582.9,
-        "trade_id": 79,
+        "equity": -10814.72,
+        "trade_id": 80,
         "result": "LOSS",
         "pnl": -317.04
       },
       {
         "time": "2026-03-12 04:00 UTC",
-        "equity": 14051.62,
-        "trade_id": 80,
+        "equity": -10346.0,
+        "trade_id": 81,
         "result": "WIN",
         "pnl": 468.72
       },
       {
         "time": "2026-03-12 03:00 UTC",
-        "equity": 14522.76,
-        "trade_id": 81,
+        "equity": -9874.86,
+        "trade_id": 82,
         "result": "WIN",
         "pnl": 471.14
       },
       {
         "time": "2026-03-26 01:00 UTC",
-        "equity": 15486.33,
-        "trade_id": 82,
+        "equity": -8911.29,
+        "trade_id": 83,
         "result": "WIN",
         "pnl": 963.57
       },
       {
         "time": "2026-03-26 01:00 UTC",
-        "equity": 16446.19,
-        "trade_id": 83,
+        "equity": -7951.43,
+        "trade_id": 84,
         "result": "WIN",
         "pnl": 959.86
       },
       {
         "time": "2026-03-25 15:00 UTC",
-        "equity": 17433.19,
-        "trade_id": 84,
+        "equity": -6964.43,
+        "trade_id": 85,
         "result": "WIN",
         "pnl": 987.0
       },
       {
         "time": "2026-03-29 19:00 UTC",
-        "equity": 18067.76,
-        "trade_id": 85,
+        "equity": -6329.86,
+        "trade_id": 86,
         "result": "WIN",
         "pnl": 634.57
       },
       {
         "time": "2026-03-29 19:00 UTC",
-        "equity": 18719.05,
-        "trade_id": 86,
+        "equity": -5678.57,
+        "trade_id": 87,
         "result": "WIN",
         "pnl": 651.29
       },
       {
         "time": "2026-03-29 19:00 UTC",
-        "equity": 19377.19,
-        "trade_id": 87,
+        "equity": -5020.43,
+        "trade_id": 88,
         "result": "WIN",
         "pnl": 658.14
       },
       {
         "time": "2026-03-30 14:00 UTC",
-        "equity": 20035.62,
-        "trade_id": 88,
+        "equity": -4362.0,
+        "trade_id": 89,
         "result": "WIN",
         "pnl": 658.43
       },
       {
         "time": "2026-03-30 21:00 UTC",
-        "equity": 19548.66,
-        "trade_id": 89,
+        "equity": -4848.96,
+        "trade_id": 90,
         "result": "LOSS",
         "pnl": -486.96
       },
       {
         "time": "2026-03-30 20:00 UTC",
-        "equity": 20178.66,
-        "trade_id": 90,
+        "equity": -4218.96,
+        "trade_id": 91,
         "result": "WIN",
         "pnl": 630.0
       },
       {
         "time": "2026-03-31 20:00 UTC",
-        "equity": 19726.95,
-        "trade_id": 91,
+        "equity": -4670.67,
+        "trade_id": 92,
         "result": "LOSS",
         "pnl": -451.71
       },
       {
         "time": "2026-03-31 20:00 UTC",
-        "equity": 19269.88,
-        "trade_id": 92,
+        "equity": -5127.74,
+        "trade_id": 93,
         "result": "LOSS",
         "pnl": -457.07
       },
       {
         "time": "2026-04-01 02:00 UTC",
-        "equity": 18823.52,
-        "trade_id": 93,
+        "equity": -5574.1,
+        "trade_id": 94,
         "result": "LOSS",
         "pnl": -446.36
       },
       {
         "time": "2026-03-31 20:00 UTC",
-        "equity": 18369.66,
-        "trade_id": 94,
+        "equity": -6027.96,
+        "trade_id": 95,
         "result": "LOSS",
         "pnl": -453.86
       },
       {
         "time": "2026-04-01 02:00 UTC",
-        "equity": 17903.27,
-        "trade_id": 95,
+        "equity": -6494.35,
+        "trade_id": 96,
         "result": "LOSS",
         "pnl": -466.39
       },
       {
         "time": "2026-04-01 03:00 UTC",
-        "equity": 17422.31,
-        "trade_id": 96,
+        "equity": -6975.31,
+        "trade_id": 97,
         "result": "LOSS",
         "pnl": -480.96
       },
       {
         "time": "2026-04-01 07:00 UTC",
-        "equity": 16934.49,
-        "trade_id": 97,
+        "equity": -7463.13,
+        "trade_id": 98,
         "result": "LOSS",
         "pnl": -487.82
       },
       {
         "time": "2026-04-02 10:00 UTC",
-        "equity": 17858.49,
-        "trade_id": 98,
+        "equity": -6539.13,
+        "trade_id": 99,
         "result": "WIN",
         "pnl": 924.0
       },
       {
         "time": "2026-04-06 21:00 UTC",
-        "equity": 17563.52,
-        "trade_id": 99,
+        "equity": -6834.1,
+        "trade_id": 100,
         "result": "LOSS",
         "pnl": -294.97
       },
       {
         "time": "2026-04-06 21:00 UTC",
-        "equity": 17271.55,
-        "trade_id": 100,
+        "equity": -7126.07,
+        "trade_id": 101,
         "result": "LOSS",
         "pnl": -291.97
       },
       {
         "time": "2026-04-07 04:00 UTC",
-        "equity": 17713.41,
-        "trade_id": 101,
+        "equity": -6684.21,
+        "trade_id": 102,
         "result": "WIN",
         "pnl": 441.86
       },
       {
         "time": "2026-04-09 11:00 UTC",
-        "equity": 18314.84,
-        "trade_id": 102,
+        "equity": -6082.78,
+        "trade_id": 103,
         "result": "WIN",
         "pnl": 601.43
       },
       {
         "time": "2026-04-09 09:00 UTC",
-        "equity": 18966.98,
-        "trade_id": 103,
+        "equity": -5430.64,
+        "trade_id": 104,
         "result": "WIN",
         "pnl": 652.14
       },
       {
         "time": "2026-04-09 11:00 UTC",
-        "equity": 19609.41,
-        "trade_id": 104,
+        "equity": -4788.21,
+        "trade_id": 105,
         "result": "WIN",
         "pnl": 642.43
       },
       {
         "time": "2026-04-09 11:00 UTC",
-        "equity": 20244.12,
-        "trade_id": 105,
+        "equity": -4153.5,
+        "trade_id": 106,
         "result": "WIN",
         "pnl": 634.71
       },
       {
         "time": "2026-04-09 11:00 UTC",
-        "equity": 20897.26,
-        "trade_id": 106,
+        "equity": -3500.36,
+        "trade_id": 107,
         "result": "WIN",
         "pnl": 653.14
       },
       {
         "time": "2026-04-12 21:00 UTC",
-        "equity": 21428.69,
-        "trade_id": 107,
+        "equity": -2968.93,
+        "trade_id": 108,
         "result": "WIN",
         "pnl": 531.43
       },
       {
         "time": "2026-04-17 08:00 UTC",
-        "equity": 21775.12,
-        "trade_id": 108,
+        "equity": -2622.5,
+        "trade_id": 109,
         "result": "WIN",
         "pnl": 346.43
       },
       {
         "time": "2026-04-17 08:00 UTC",
-        "equity": 22145.12,
-        "trade_id": 109,
+        "equity": -2252.5,
+        "trade_id": 110,
         "result": "WIN",
         "pnl": 370.0
       },
       {
         "time": "2026-04-21 10:00 UTC",
-        "equity": 21881.12,
-        "trade_id": 110,
+        "equity": -2516.5,
+        "trade_id": 111,
         "result": "LOSS",
         "pnl": -264.0
       },
       {
         "time": "2026-04-21 10:00 UTC",
-        "equity": 21590.87,
-        "trade_id": 111,
+        "equity": -2806.75,
+        "trade_id": 112,
         "result": "LOSS",
         "pnl": -290.25
       },
       {
         "time": "2026-04-21 13:00 UTC",
-        "equity": 21251.12,
-        "trade_id": 112,
+        "equity": -3146.5,
+        "trade_id": 113,
         "result": "LOSS",
         "pnl": -339.75
       },
       {
         "time": "2026-04-21 13:00 UTC",
-        "equity": 20898.83,
-        "trade_id": 113,
+        "equity": -3498.79,
+        "trade_id": 114,
         "result": "LOSS",
         "pnl": -352.29
       },
       {
         "time": "2026-04-21 15:00 UTC",
-        "equity": 20513.54,
-        "trade_id": 114,
+        "equity": -3884.08,
+        "trade_id": 115,
         "result": "LOSS",
         "pnl": -385.29
       },
       {
         "time": "2026-04-21 15:00 UTC",
-        "equity": 20116.15,
-        "trade_id": 115,
+        "equity": -4281.47,
+        "trade_id": 116,
         "result": "LOSS",
         "pnl": -397.39
       },
       {
         "time": "2026-04-21 15:00 UTC",
-        "equity": 19705.26,
-        "trade_id": 116,
+        "equity": -4692.36,
+        "trade_id": 117,
         "result": "LOSS",
         "pnl": -410.89
       },
       {
         "time": "2026-04-21 19:00 UTC",
-        "equity": 20302.12,
-        "trade_id": 117,
+        "equity": -4095.5,
+        "trade_id": 118,
         "result": "WIN",
         "pnl": 596.86
       },
       {
-        "time": "2026-04-26 18:00 UTC",
-        "equity": 20693.83,
-        "trade_id": 118,
-        "result": "WIN",
-        "pnl": 391.71
-      },
-      {
         "time": "2026-05-01 02:00 UTC",
-        "equity": 21111.83,
+        "equity": -3677.5,
         "trade_id": 119,
         "result": "WIN",
         "pnl": 418.0
       },
       {
         "time": "2026-05-01 03:00 UTC",
-        "equity": 21534.54,
+        "equity": -3254.79,
         "trade_id": 120,
         "result": "WIN",
         "pnl": 422.71
       },
       {
         "time": "2026-05-05 10:00 UTC",
-        "equity": 21306.86,
+        "equity": -3482.47,
         "trade_id": 121,
         "result": "LOSS",
         "pnl": -227.68
       },
       {
         "time": "2026-05-05 18:00 UTC",
-        "equity": 21633.57,
+        "equity": -3155.76,
         "trade_id": 122,
         "result": "WIN",
         "pnl": 326.71
       },
       {
         "time": "2026-05-05 18:00 UTC",
-        "equity": 21965.57,
+        "equity": -2823.76,
         "trade_id": 123,
         "result": "WIN",
         "pnl": 332.0
       },
       {
         "time": "2026-05-05 23:00 UTC",
-        "equity": 21684.64,
+        "equity": -3104.69,
         "trade_id": 124,
         "result": "LOSS",
         "pnl": -280.93
       },
       {
         "time": "2026-05-06 01:00 UTC",
-        "equity": 21401.35,
+        "equity": -3387.98,
         "trade_id": 125,
         "result": "LOSS",
         "pnl": -283.29
       },
       {
         "time": "2026-05-06 21:00 UTC",
-        "equity": 21058.28,
+        "equity": -3731.05,
         "trade_id": 126,
         "result": "LOSS",
         "pnl": -343.07
       },
       {
         "time": "2026-05-07 02:00 UTC",
-        "equity": 20701.39,
+        "equity": -4087.94,
         "trade_id": 127,
         "result": "LOSS",
         "pnl": -356.89
       },
       {
         "time": "2026-05-07 02:00 UTC",
-        "equity": 20358.42,
+        "equity": -4430.91,
         "trade_id": 128,
         "result": "LOSS",
         "pnl": -342.97
       },
       {
         "time": "2026-05-08 09:00 UTC",
-        "equity": 20918.56,
+        "equity": -3870.77,
         "trade_id": 129,
         "result": "WIN",
         "pnl": 560.14
       },
       {
         "time": "2026-05-12 11:00 UTC",
-        "equity": 20612.24,
+        "equity": -4177.09,
         "trade_id": 130,
         "result": "LOSS",
         "pnl": -306.32
       },
       {
         "time": "2026-05-12 11:00 UTC",
-        "equity": 20304.42,
+        "equity": -4484.91,
         "trade_id": 131,
         "result": "LOSS",
         "pnl": -307.82
       },
       {
         "time": "2026-05-12 15:00 UTC",
-        "equity": 20718.56,
+        "equity": -4070.77,
         "trade_id": 132,
         "result": "WIN",
         "pnl": 414.14
       },
       {
         "time": "2026-05-12 15:00 UTC",
-        "equity": 21130.99,
+        "equity": -3658.34,
         "trade_id": 133,
         "result": "WIN",
         "pnl": 412.43
       },
       {
         "time": "2026-05-12 16:00 UTC",
-        "equity": 21537.85,
+        "equity": -3251.48,
         "trade_id": 134,
         "result": "WIN",
         "pnl": 406.86
       },
       {
         "time": "2026-05-14 03:00 UTC",
-        "equity": 21842.14,
+        "equity": -2947.19,
         "trade_id": 135,
         "result": "WIN",
         "pnl": 304.29
       },
       {
         "time": "2026-05-14 00:00 UTC",
-        "equity": 22171.28,
+        "equity": -2618.05,
         "trade_id": 136,
         "result": "WIN",
         "pnl": 329.14
       },
       {
         "time": "2026-05-14 03:00 UTC",
-        "equity": 22507.14,
+        "equity": -2282.19,
         "trade_id": 137,
         "result": "WIN",
         "pnl": 335.86
       },
       {
         "time": "2026-05-14 20:00 UTC",
-        "equity": 22232.85,
+        "equity": -2556.48,
         "trade_id": 138,
         "result": "LOSS",
         "pnl": -274.29
       },
       {
         "time": "2026-05-15 01:00 UTC",
-        "equity": 21934.89,
+        "equity": -2854.44,
         "trade_id": 139,
         "result": "LOSS",
         "pnl": -297.96
       },
       {
         "time": "2026-05-20 21:00 UTC",
-        "equity": 21628.57,
+        "equity": -3160.76,
         "trade_id": 140,
         "result": "LOSS",
         "pnl": -306.32
       },
       {
         "time": "2026-05-20 21:00 UTC",
-        "equity": 21327.82,
+        "equity": -3461.51,
         "trade_id": 141,
         "result": "LOSS",
         "pnl": -300.75
       },
       {
         "time": "2026-05-21 08:00 UTC",
-        "equity": 21732.11,
+        "equity": -3057.22,
         "trade_id": 142,
         "result": "WIN",
         "pnl": 404.29
       },
       {
         "time": "2026-05-21 06:00 UTC",
-        "equity": 22123.4,
+        "equity": -2665.93,
         "trade_id": 143,
         "result": "WIN",
         "pnl": 391.29
       },
       {
         "time": "2026-05-21 06:00 UTC",
-        "equity": 22502.11,
+        "equity": -2287.22,
         "trade_id": 144,
         "result": "WIN",
         "pnl": 378.71
       },
       {
         "time": "2026-05-20 21:00 UTC",
-        "equity": 22218.4,
+        "equity": -2570.93,
         "trade_id": 145,
         "result": "LOSS",
         "pnl": -283.71
       },
       {
         "time": "2026-05-21 06:00 UTC",
-        "equity": 22595.69,
+        "equity": -2193.64,
         "trade_id": 146,
         "result": "WIN",
         "pnl": 377.29
       },
       {
         "time": "2026-05-21 06:00 UTC",
-        "equity": 22968.4,
+        "equity": -1820.93,
         "trade_id": 147,
         "result": "WIN",
         "pnl": 372.71
       },
       {
         "time": "2026-05-21 01:00 UTC",
-        "equity": 23367.54,
+        "equity": -1421.79,
         "trade_id": 148,
         "result": "WIN",
         "pnl": 399.14

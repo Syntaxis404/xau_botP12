@@ -1,0 +1,5 @@
+{"ts": "2026-05-24T18:28:46Z", "ts_epoch": 1779647326.477739, "event_type": "startup", "level": "success", "title": "Bot started", "detail": "Version: test", "data": {"config_summary": ""}}
+{"ts": "2026-05-24T18:28:46Z", "ts_epoch": 1779647326.480048, "event_type": "risk_blocked", "level": "warning", "title": "Risk protection active", "detail": "Daily drawdown limit reached", "data": {"reason": "Daily drawdown limit reached"}}
+{"ts": "2026-05-24T18:29:12Z", "ts_epoch": 1779647352.959707, "event_type": "startup", "level": "success", "title": "Bot started", "detail": "Version: 1.0", "data": {"config_summary": ""}}
+{"ts": "2026-05-24T18:29:12Z", "ts_epoch": 1779647352.96413, "event_type": "signal_blocked", "level": "warning", "title": "BUY blocked by signal filter", "detail": "RSI overbought; Trend strength weak", "data": {"signal": "BUY", "reasons": ["RSI overbought", "Trend strength weak"], "score": 45}}
+{"ts": "2026-05-24T18:29:12Z", "ts_epoch": 1779647352.967337, "event_type": "risk_blocked", "level": "warning", "title": "Risk protection active", "detail": "Daily drawdown limit reached", "data": {"reason": "Daily drawdown limit reached"}}

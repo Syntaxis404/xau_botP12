@@ -33,6 +33,7 @@ import StabilityDashboard   from "./StabilityDashboard";
 import AdaptiveStatus       from "./AdaptiveStatus";
 import AiStatus             from "./AiStatus";
 import ErrorBoundary        from "./ErrorBoundary";
+import CycleDecisionPanel   from "./CycleDecisionPanel";
 
 // ── Lazy-loaded heavy panels ───────────────────────────────────────────────────
 // Each panel is an independent module. A crash in one won't affect others.
@@ -82,15 +83,16 @@ const PanelSkeleton = () => (
 // React.memo ensures panels only re-render when their specific props change,
 // not every time Dashboard re-renders from a polling update.
 
-const MemoSetupWizard       = memo(SetupWizard);
-const MemoEnvHealthCard     = memo(EnvHealthCard);
+const MemoSetupWizard        = memo(SetupWizard);
+const MemoEnvHealthCard      = memo(EnvHealthCard);
 const MemoStabilityDashboard = memo(StabilityDashboard);
-const MemoActivityTimeline  = memo(ActivityTimeline);
-const MemoRiskDashboard     = memo(RiskDashboard);
-const MemoSignalQualityCard = memo(SignalQualityCard);
-const MemoAdaptiveStatus    = memo(AdaptiveStatus);
-const MemoAiStatus          = memo(AiStatus);
-const MemoMt5StatusCard     = memo(Mt5StatusCard);
+const MemoActivityTimeline   = memo(ActivityTimeline);
+const MemoRiskDashboard      = memo(RiskDashboard);
+const MemoSignalQualityCard  = memo(SignalQualityCard);
+const MemoAdaptiveStatus     = memo(AdaptiveStatus);
+const MemoAiStatus           = memo(AiStatus);
+const MemoMt5StatusCard      = memo(Mt5StatusCard);
+const MemoCycleDecisionPanel = memo(CycleDecisionPanel);
 
 // ── Dashboard ─────────────────────────────────────────────────────────────────
 
@@ -103,6 +105,7 @@ export default function Dashboard() {
     setup, mt5Status, envHealth, activityLog, signalQuality, stability,
     analytics, backtest, adaptive, aiState,
     forwardTesting, calibration, tradeQuality, overtrading, optimization, execAnalytics,
+    cycleDecision,
     lastRefreshed, isOffline,
   } = useBotStore(useShallow(s => ({
     runtime: s.runtime, trades: s.trades, strategyResp: s.strategyResp,
@@ -113,6 +116,7 @@ export default function Dashboard() {
     forwardTesting: s.forwardTesting, calibration: s.calibration,
     tradeQuality: s.tradeQuality, overtrading: s.overtrading,
     optimization: s.optimization, execAnalytics: s.execAnalytics,
+    cycleDecision: s.cycleDecision,
     lastRefreshed: s.lastRefreshed, isOffline: s.isOffline,
   })));
 
@@ -414,6 +418,11 @@ export default function Dashboard() {
             {/* Signal Entry Filters */}
             <ErrorBoundary label="SignalQuality">
               <MemoSignalQualityCard data={signalQuality} />
+            </ErrorBoundary>
+
+            {/* Latest Cycle Decision — live signal score, spread, volatility, rejection reason */}
+            <ErrorBoundary label="CycleDecisionPanel">
+              <MemoCycleDecisionPanel data={cycleDecision} />
             </ErrorBoundary>
 
             {/* Adaptive Engine */}

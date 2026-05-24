@@ -854,3 +854,79 @@ export interface AdaptiveOptimizationData {
   }[];
   _stale?: boolean;
 }
+
+// ── Cycle Decision (last-decision feed) ───────────────────────────────────────
+
+export interface CycleDecision {
+  available:           boolean;
+  ts:                  string | null;
+  ts_epoch?:           number | null;
+  cycle_id?:           string | null;
+  action:              string | null;
+  symbol?:             string | null;
+  // Signal
+  signal:              string | null;
+  signal_allowed?:     boolean | null;
+  signal_score:        number | null;
+  signal_block_reasons?: string[];
+  // Quality
+  setup_score:         number | null;
+  setup_grade:         string | null;
+  // Execution
+  exec_approved?:      boolean | null;
+  exec_priority?:      string | null;
+  exec_reason?:        string | null;
+  // Adaptive engine
+  adaptive_mode:       string | null;
+  lot_multiplier?:     number | null;
+  sl_multiplier?:      number | null;
+  tp_multiplier?:      number | null;
+  adaptive_dangerous?: boolean;
+  // Strategy
+  strategy:            string | null;
+  strategy_display?:   string | null;
+  strategy_reason?:    string | null;
+  // Market
+  price:               number | null;
+  spread_pts:          number | null;
+  atr:                 number | null;
+  rsi_5m:              number | null;
+  ema50_1h?:           number | null;
+  ema200_1h?:          number | null;
+  ema50_15m?:          number | null;
+  ema200_15m?:         number | null;
+  trend_1h?:           string | null;
+  trend_15m?:          string | null;
+  // Regime
+  regime:              string | null;
+  volatility:          string | null;
+  regime_label?:       string | null;
+  atr_ratio?:          number | null;
+  trend_strength?:     number | null;
+  consistency?:        number | null;
+  // Context
+  session:             string | null;
+  session_active?:     boolean | null;
+  news_blocked?:       boolean;
+  news_event?:         string | null;
+  // Trade geometry (if trade was opened)
+  sl?:                 number | null;
+  tp?:                 number | null;
+  sl_pts?:             number | null;
+  tp_pts?:             number | null;
+  rr_ratio?:           number | null;
+  lot_size?:           number | null;
+  risk_usd?:           number | null;
+  // Risk state
+  risk_allowed?:       boolean | null;
+  risk_reason?:        string | null;
+  daily_pnl?:          number | null;
+  trades_today?:       number | null;
+  consecutive_losses?: number | null;
+  cooldown_active?:    boolean;
+  cooldown_reason?:    string | null;
+  balance?:            number | null;
+  // Outcome
+  decision:            string | null;
+  rejection_reason:    string | null;
+}

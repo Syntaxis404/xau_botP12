@@ -24,7 +24,7 @@ import type {
   Mt5Status, EnvHealth, ActivityEvent, SignalQualityData,
   StabilityData, AnalyticsData, BacktestStatus, AdaptiveState, AiState,
   ForwardTestingData, CalibrationData, TradeQualityData, OvertradingData,
-  AdaptiveOptimizationData, ExecutionAnalyticsData,
+  AdaptiveOptimizationData, ExecutionAnalyticsData, CycleDecision,
 } from '@/types/bot';
 import { useBotStore } from '@/store/botStore';
 
@@ -69,13 +69,14 @@ export function BotDataProvider({ children }: { children: ReactNode }) {
     const overtrader = () => botFetch('overtrading',          d => set({ overtrading: d as OvertradingData }));
     const optim      = () => botFetch('optimization',         d => set({ optimization: d as AdaptiveOptimizationData }));
     const execA      = () => botFetch('execution-analytics',  d => set({ execAnalytics: d as ExecutionAnalyticsData }));
+    const cycleDecision = () => botFetch('cycle-log/last-decision', d => set({ cycleDecision: d as CycleDecision }));
 
     // ── Initial load (stagger to not hammer the server at once) ──────────────
     void runtime(); void control(); void trades();
     void risk(); void riskCfg(); void cooldown();
 
     const T = (fn: () => void, ms: number) => { if (alive) setTimeout(fn, ms); };
-    T(() => { void market(); void strategy(); void signal(); }, 300);
+    T(() => { void market(); void strategy(); void signal(); void cycleDecision(); }, 300);
     T(() => { void adaptive(); void ai(); void stability(); }, 600);
     T(() => { void telegram(); void setup(); void envHealth(); }, 900);
     T(() => { void mt5(); void activity(); }, 1200);
@@ -86,7 +87,7 @@ export function BotDataProvider({ children }: { children: ReactNode }) {
     const intervals: ReturnType<typeof setInterval>[] = [
       setInterval(() => { void runtime(); void control(); },               5_000),
       setInterval(() => { void risk(); void cooldown(); },                 7_000),
-      setInterval(() => { void trades(); void signal(); void activity(); },10_000),
+      setInterval(() => { void trades(); void signal(); void activity(); void cycleDecision(); }, 10_000),
       setInterval(() => { void market(); void strategy(); void adaptive(); void ai(); void stability(); void envHealth(); }, 30_000),
       setInterval(() => { void telegram(); void setup(); void mt5(); void fwd(); }, 45_000),
       setInterval(() => {
