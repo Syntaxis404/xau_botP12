@@ -11,5 +11,7 @@
   "total_cooldowns": 0,
   "history": [],
   "warning_sent": false,
-  "last_updated": "2026-05-23 21:23:24 UTC"
+  "last_updated": "2026-05-24 17:57:55 UTC",
+  "current_spread_pts": null,
+  "fakeout_count_today": 0
 }

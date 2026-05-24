@@ -486,4 +486,3 @@ class StabilityMonitor:
             parts.append(f"{name}:{icon}")
         safe = " | ⚡SAFE MODE" if self._state["safe_mode"] else ""
         return "  ".join(parts) + safe
-```

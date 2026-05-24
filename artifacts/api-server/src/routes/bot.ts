@@ -28,35 +28,51 @@ function writeJsonAtomic(file: string, data: unknown): void {
     fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
     fs.renameSync(tmp, file);
   } catch {
-    // Fallback to direct write if rename fails (cross-device)
     try { fs.writeFileSync(file, JSON.stringify(data, null, 2)); } catch { /* ignore */ }
     try { fs.unlinkSync(tmp); } catch { /* ignore */ }
   }
 }
 
-/** Legacy alias for callers that don't need atomic guarantee. */
 function writeJson(file: string, data: unknown): void {
   writeJsonAtomic(file, data);
+}
+
+// ── Runtime crash log helpers ──────────────────────────────────────────────────
+
+const RUNTIME_CRASH_LOG = path.join(BOT_DIR, "logs/runtime_crash.log");
+
+function appendRuntimeCrashLog(content: string): void {
+  try {
+    fs.mkdirSync(path.join(BOT_DIR, "logs"), { recursive: true });
+    fs.appendFileSync(RUNTIME_CRASH_LOG, content);
+  } catch { /* non-fatal */ }
+}
+
+function readRuntimeCrashLog(): string {
+  try {
+    const content = fs.readFileSync(RUNTIME_CRASH_LOG, "utf-8");
+    // Return last 8000 chars so we don't send a huge response
+    return content.length > 8000 ? "…(truncated)\n" + content.slice(-8000) : content;
+  } catch {
+    return "";
+  }
 }
 
 // ── Process state ─────────────────────────────────────────────────────────────
 
 let _botProcess: ChildProcess | null = null;
-
-/**
- * Timestamp set when we spawn the bot process.
- * During the grace period (90s) isBotRunning() returns true so the
- * dashboard shows "starting" instead of incorrectly flipping to stopped.
- */
 let _botStartedAt: number | null = null;
 const BOT_GRACE_PERIOD_MS = 90_000;
+
+// Buffer for capturing Python stderr output
+let _stderrBuffer = "";
+const MAX_STDERR_BYTES = 32_000;
 
 export function getBotStartedAt(): number | null {
   return _botStartedAt;
 }
 
 function isBotRunning(): boolean {
-  // Grace period: treat as running while watchdog initialises
   if (_botStartedAt !== null && Date.now() - _botStartedAt < BOT_GRACE_PERIOD_MS) {
     return true;
   }
@@ -72,9 +88,10 @@ function isBotRunning(): boolean {
     const state       = readJson(runtimeFile);
     const status      = (state.status as string) ?? "";
 
-    if (status === "stopped")   return false;
-    if (status === "starting")  return true;           // explicit starting state
-    if (ageMs >= 3 * 60 * 1000) return false;          // no heartbeat in 3 min → dead
+    if (status === "stopped")            return false;
+    if (status === "crashed")            return false;
+    if (status === "starting")           return true;
+    if (ageMs >= 3 * 60 * 1000)          return false;
 
     const ctrl = readJson(path.join(BOT_DIR, "trades/bot_control.json"));
     const cmd  = (ctrl.command as string) ?? "running";
@@ -87,10 +104,14 @@ function isBotRunning(): boolean {
   return false;
 }
 
-// ── Minimal default runtime state (written before Python starts) ───────────────
+// ── Minimal default runtime state ──────────────────────────────────────────────
 function _defaultRuntimeState(): Record<string, unknown> {
   return {
     status:               "starting",
+    startup_phase:        "STARTING",
+    startup_error:        null,
+    startup_traceback:    null,
+    startup_log:          [],
     start_time:           null,
     start_timestamp:      Date.now() / 1000,
     stop_timestamp:       null,
@@ -107,38 +128,36 @@ function _defaultRuntimeState(): Record<string, unknown> {
   };
 }
 
-/**
- * Patch the status field in runtime_state.json.
- * Creates a minimal default state if the file is missing (first run).
- * Uses atomic write to prevent partial reads.
- */
-function _patchRuntimeStatus(status: string): void {
+function _patchRuntimeStatus(status: string, extra?: Record<string, unknown>): void {
   const runtimeFile = path.join(BOT_DIR, "trades/runtime_state.json");
   try {
     let state = readJson(runtimeFile);
 
     if (Object.keys(state).length === 0) {
-      // File missing or empty — create a minimal default so the dashboard can show state
       state = _defaultRuntimeState();
     }
 
     state.status = status;
 
-    if (status === "stopped") {
-      state.stop_timestamp        = Date.now() / 1000;
-      state.consecutive_failures  = 0;
+    if (status === "stopped" || status === "crashed") {
+      state.stop_timestamp       = Date.now() / 1000;
+      state.consecutive_failures = 0;
     }
     if (status === "paused") {
       state.paused_at = new Date().toISOString();
     }
     if (status === "starting" || status === "running") {
-      state.paused_at = null;
+      state.paused_at      = null;
+      state.startup_error  = null;
+      state.startup_phase  = status === "starting" ? "STARTING" : "RUNNING";
+    }
+    if (extra) {
+      Object.assign(state, extra);
     }
 
-    // Ensure trades directory exists
     fs.mkdirSync(path.join(BOT_DIR, "trades"), { recursive: true });
     writeJsonAtomic(runtimeFile, state);
-  } catch { /* non-fatal — Python will overwrite on startup */ }
+  } catch { /* non-fatal */ }
 }
 
 // ── Routes ────────────────────────────────────────────────────────────────────
@@ -148,12 +167,13 @@ router.post("/bot/start", (_req, res) => {
     return res.json({ success: false, message: "Bot is already running" });
   }
 
-  // ── 1. Write "starting" to runtime_state.json immediately.
-  //       This ensures the dashboard sees "Starting…" rather than the stale
-  //       "stopped" state during the 5–30s before Python writes its own state.
+  // Reset crash log for this session
+  _stderrBuffer = "";
+
+  // Write "starting" to runtime_state.json immediately
   _patchRuntimeStatus("starting");
 
-  // ── 2. Write bot_control.json
+  // Write bot_control.json
   try {
     const controlFile = path.join(BOT_DIR, "trades/bot_control.json");
     writeJson(controlFile, {
@@ -161,31 +181,72 @@ router.post("/bot/start", (_req, res) => {
       requested_at: new Date().toISOString(),
       source:       "dashboard_start",
     });
-  } catch {
-    // non-fatal
-  }
+  } catch { /* non-fatal */ }
 
-  // ── 3. Spawn Python watchdog
+  // Spawn Python watchdog — capture stdout AND stderr for diagnostics
   _botProcess = spawn("python3", ["watchdog.py"], {
     cwd:      BOT_DIR,
     detached: false,
-    stdio:    "ignore",
+    stdio:    ["ignore", "pipe", "pipe"],  // capture stdout + stderr
   });
 
   _botStartedAt = Date.now();
 
+  // Pipe stdout to server process (so it appears in workflow logs)
+  if (_botProcess.stdout) {
+    _botProcess.stdout.setEncoding("utf-8");
+    _botProcess.stdout.on("data", (chunk: string) => {
+      process.stdout.write(chunk);
+    });
+  }
+
+  // Capture stderr — both log it and buffer it for crash diagnostics
+  if (_botProcess.stderr) {
+    _botProcess.stderr.setEncoding("utf-8");
+    _botProcess.stderr.on("data", (chunk: string) => {
+      process.stderr.write(chunk);
+      _stderrBuffer += chunk;
+      if (_stderrBuffer.length > MAX_STDERR_BYTES) {
+        _stderrBuffer = _stderrBuffer.slice(-MAX_STDERR_BYTES);
+      }
+    });
+  }
+
   _botProcess.on("exit", (code) => {
-    _botProcess    = null;
-    _botStartedAt  = null;
-    // Patch status to stopped if Python exits unexpectedly
+    const exitedAt = new Date().toISOString();
+    _botProcess   = null;
+    _botStartedAt = null;
+
     const rfile = path.join(BOT_DIR, "trades/runtime_state.json");
     try {
       const st = readJson(rfile);
       if (st.status === "starting" || st.status === "running" || st.status === "recovering") {
-        _patchRuntimeStatus("stopped");
+        const isCrash = code !== 0 && code !== null;
+        const newStatus = isCrash ? "crashed" : "stopped";
+
+        const extra: Record<string, unknown> = {};
+        if (isCrash && _stderrBuffer.trim()) {
+          extra.startup_error     = `Process exited with code ${code}. See crash log for details.`;
+          extra.startup_traceback = _stderrBuffer.slice(-4000);
+          extra.last_crash_reason = `Exit code ${code}`;
+          extra.last_crash_at     = exitedAt;
+
+          // Append captured stderr to runtime_crash.log
+          appendRuntimeCrashLog(
+            `\n${"=".repeat(60)}\n` +
+            `PROCESS EXIT  ${exitedAt}\n` +
+            `Exit code: ${code}\n` +
+            `${"─".repeat(60)}\n` +
+            `STDERR:\n${_stderrBuffer}\n` +
+            `${"=".repeat(60)}\n`
+          );
+        }
+
+        _patchRuntimeStatus(newStatus, extra);
+
         appendEvent({
           type:     "bot_exit",
-          label:    "Bot process exited",
+          label:    isCrash ? "Bot process crashed" : "Bot process exited",
           detail:   `Exit code: ${code ?? "unknown"}`,
           severity: code === 0 ? "info" : "error",
         });
@@ -240,24 +301,37 @@ router.post("/bot/control", (req, res) => {
     try {
       execFile("pkill", ["-f", "watchdog.py"], () => { /* fire-and-forget */ });
     } catch { /* ignore */ }
-    // Clear grace period so isBotRunning() won't report true anymore
     _botStartedAt = null;
   }
 
-  if (isStop)                    _patchRuntimeStatus("stopped");
-  else if (command === "paused") _patchRuntimeStatus("paused");
-  else if (command === "running") _patchRuntimeStatus("running");
+  if (isStop)                     _patchRuntimeStatus("stopped");
+  else if (command === "paused")   _patchRuntimeStatus("paused");
+  else if (command === "running")  _patchRuntimeStatus("running");
 
   const eventMap: Record<string, { label: string; detail: string; severity: "info" | "success" | "warning" | "error" }> = {
-    running:        { label: "Bot resumed",   detail: "Resume command sent from dashboard",      severity: "success" },
-    paused:         { label: "Bot paused",    detail: "Pause command sent from dashboard",       severity: "warning" },
-    stop:           { label: "Bot stopped",   detail: "Stop command sent from dashboard",        severity: "info"    },
-    emergency_stop: { label: "Emergency stop",detail: "Emergency stop triggered from dashboard", severity: "error"   },
+    running:        { label: "Bot resumed",    detail: "Resume command sent from dashboard",      severity: "success" },
+    paused:         { label: "Bot paused",     detail: "Pause command sent from dashboard",       severity: "warning" },
+    stop:           { label: "Bot stopped",    detail: "Stop command sent from dashboard",        severity: "info"    },
+    emergency_stop: { label: "Emergency stop", detail: "Emergency stop triggered from dashboard", severity: "error"   },
   };
   const ev = eventMap[command];
   if (ev) appendEvent({ type: command, ...ev });
 
   return res.json({ success: true, ...state });
+});
+
+// ── Crash log endpoint ─────────────────────────────────────────────────────────
+
+router.get("/bot/crash-log", (_req, res) => {
+  const content = readRuntimeCrashLog();
+  const stderr  = _stderrBuffer;
+
+  res.json({
+    crash_log:    content,
+    stderr:       stderr.length > 4000 ? stderr.slice(-4000) : stderr,
+    has_content:  content.length > 0 || stderr.length > 0,
+    log_path:     RUNTIME_CRASH_LOG,
+  });
 });
 
 // ── Trade / strategy / cooldown / risk routes ─────────────────────────────────

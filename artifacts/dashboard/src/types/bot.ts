@@ -6,12 +6,16 @@
 
 // ── Runtime & health ─────────────────────────────────────────────────────────
 
-export type HealthStatus = "healthy" | "degraded" | "critical" | "recovering" | "stopped" | "paused";
+export type HealthStatus = "healthy" | "degraded" | "critical" | "recovering" | "stopped" | "paused" | "crashed" | "starting";
 export type Direction    = "BUY" | "SELL";
 
 export interface RuntimeData {
   health:              HealthStatus;
   status:              string;
+  startup_phase:       string | null;
+  startup_error:       string | null;
+  startup_traceback:   string | null;
+  startup_log:         { time: string; phase: string; detail: string }[];
   uptime:              string;
   uptime_seconds:      number;
   loop_alive:          boolean;

@@ -1,88 +1,187 @@
 """
 watchdog.py
 ───────────
-Persistent monitoring loop for the XAUUSD bot.
+Persistent monitoring loop for the XAUUSD bot — with safe-boot diagnostics.
 
-This is the main entry point for long-running deployment.
-It wraps paper_trading.main() in a recovery loop that handles:
+Safe boot sequence:
+  STARTING      → process launched, stdlib only
+  CONNECTING    → loading modules one-by-one (each step logged)
+  RUNNING       → all systems up, entering trading loop
+  CRASHED       → unrecoverable startup failure (full traceback saved)
 
-  - Automatic restart on crash
-  - Safe shutdown on SIGTERM / SIGINT
-  - MT5 auto-reconnection with backoff and retry counting
-  - Startup and post-crash state recovery
-  - Runtime stability monitoring (StabilityMonitor)
-  - Heartbeat generation (trades/heartbeat.json)
-  - Emergency Safe Mode for critical failures
-  - Bridge recovery detection
-  - Telegram alerts for key lifecycle events
+Each phase transition is written to trades/runtime_state.json immediately
+using stdlib-only code so the dashboard always sees current state even when
+a module import crashes.
+
+Full Python tracebacks are saved to:
+  logs/runtime_crash.log   (plain text, readable in dashboard)
+  logs/crash_log.jsonl     (JSONL, parseable by get_recent_crashes())
 
 Dashboard control commands (written via the API to trades/bot_control.json):
   running        — normal operation (default)
   paused         — skip trading cycles, keep loop alive
+  stop           — clean shutdown
   emergency_stop — exit immediately
-
-Run this for long-running deployments:
-
-    python watchdog.py
-
-The loop fires every CYCLE_SECONDS (default: 5 minutes).
-After a crash it retries after RETRY_DELAY seconds.
-
-Environment variables (optional):
-    CYCLE_SECONDS  — seconds between cycles (default: 300)
-    RETRY_DELAY    — seconds to wait before retrying after a crash (default: 30)
 """
 
-# ── Environment bootstrap (must be first — stdlib only) ────────────────────────
-import sys as _sys_boot, os as _os_boot
-_sys_boot.path.insert(0, _os_boot.path.dirname(_os_boot.path.abspath(__file__)))
-try:
-    from env_repair import repair_environment as _repair_env
-    _repair_env()
-    del _repair_env
-except Exception as _bootstrap_err:
-    print(f"[ENV] Bootstrap warning: {_bootstrap_err}")
-finally:
-    del _sys_boot, _os_boot
-# ──────────────────────────────────────────────────────────────────────────────
-
+# ── Stdlib-only bootstrap (must be first — no project imports here) ────────────
+import sys
 import os
-import signal
+import json
 import time
+import signal
 import traceback
 from datetime import datetime, timezone
 
-from runtime_state import (
-    load_runtime_state,
-    save_runtime_state,
-    record_startup,
-    record_crash,
-    record_recovery,
-    record_health_check,
-    record_shutdown,
-    record_paused,
-    record_resumed,
-    record_last_cycle,
-    format_uptime,
-    get_health_summary,
-)
-from crash_logger import log_crash, get_recent_crashes
-from telegram_bot import send_message
-from bot_control import load_control, get_command
-from diagnostics import run_startup_diagnostics
-from stability_monitor import StabilityMonitor
-import paper_trading
-import mt5_connector
+# Ensure python-app/ is on the path
+_BOT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _BOT_DIR not in sys.path:
+    sys.path.insert(0, _BOT_DIR)
 
-# ── Configuration ─────────────────────────────────────────────────────────────
+_TRADES_DIR          = os.path.join(_BOT_DIR, "trades")
+_LOGS_DIR            = os.path.join(_BOT_DIR, "logs")
+_RUNTIME_STATE_FILE  = os.path.join(_TRADES_DIR, "runtime_state.json")
+_RUNTIME_CRASH_LOG   = os.path.join(_LOGS_DIR, "runtime_crash.log")
+_CRASH_LOG_JSONL     = os.path.join(_LOGS_DIR, "crash_log.jsonl")
 
-CYCLE_SECONDS      = int(os.getenv("CYCLE_SECONDS", "300"))   # 5 minutes
-RETRY_DELAY        = int(os.getenv("RETRY_DELAY",   "30"))    # 30 seconds
-PAUSE_POLL_SECONDS = 30   # how often to re-check control state while paused
-MAX_RETRIES_WARN   = 5    # consecutive failures before escalation warning
-CRITICAL_THRESHOLD = 10   # consecutive failures before critical alert
+os.makedirs(_TRADES_DIR, exist_ok=True)
+os.makedirs(_LOGS_DIR,   exist_ok=True)
 
-# ── Shutdown flag ─────────────────────────────────────────────────────────────
+
+def _now_str() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
+def _write_phase_raw(phase: str, detail: str = "") -> None:
+    """
+    Write startup phase to runtime_state.json using stdlib only.
+    Safe to call before ANY project module is imported.
+    """
+    try:
+        # Read existing state if present
+        state: dict = {}
+        try:
+            with open(_RUNTIME_STATE_FILE) as _f:
+                state = json.load(_f)
+        except Exception:
+            pass
+
+        state["startup_phase"] = phase
+        state.setdefault("startup_log", [])
+        state["startup_log"].append({
+            "time":   _now_str(),
+            "phase":  phase,
+            "detail": detail,
+        })
+        state["startup_log"] = state["startup_log"][-50:]
+
+        # status should reflect phase
+        if phase == "RUNNING":
+            state["status"] = "running"
+        elif phase == "CRASHED":
+            state["status"] = "crashed"
+        elif phase in ("STARTING", "CONNECTING"):
+            state.setdefault("status", "starting")
+            if state.get("status") not in ("crashed", "running"):
+                state["status"] = "starting"
+
+        _tmp = _RUNTIME_STATE_FILE + ".tmp"
+        with open(_tmp, "w") as _f:
+            json.dump(state, _f, indent=2)
+        os.replace(_tmp, _RUNTIME_STATE_FILE)
+    except Exception as _e:
+        print(f"[WATCHDOG] _write_phase_raw failed: {_e}")
+
+
+def _write_crash_raw(phase: str, exc: Exception, tb: str) -> None:
+    """
+    Write crash details to runtime_state.json and logs/runtime_crash.log.
+    Uses stdlib only — safe to call when project modules are unavailable.
+    """
+    now = _now_str()
+    err_type = type(exc).__name__
+    err_msg  = str(exc) or err_type
+
+    print(f"\n{'='*60}")
+    print(f"[WATCHDOG] STARTUP CRASH in phase: {phase}")
+    print(f"[WATCHDOG] {err_type}: {err_msg}")
+    print(f"[WATCHDOG] Full traceback:")
+    print(tb)
+    print(f"{'='*60}\n")
+
+    # ── 1. Write to runtime_state.json ────────────────────────────────────────
+    try:
+        state: dict = {}
+        try:
+            with open(_RUNTIME_STATE_FILE) as _f:
+                state = json.load(_f)
+        except Exception:
+            pass
+
+        state["status"]         = "crashed"
+        state["startup_phase"]  = "CRASHED"
+        state["startup_error"]  = f"[{phase}] {err_type}: {err_msg}"
+        state["startup_traceback"] = tb[:4000]
+        state["last_crash_at"]  = now
+        state["last_crash_reason"] = f"Startup crash in {phase}: {err_msg[:200]}"
+        state["total_crashes"]  = state.get("total_crashes", 0) + 1
+
+        _log = state.setdefault("startup_log", [])
+        _log.append({"time": now, "phase": "CRASHED", "detail": f"{err_type}: {err_msg}"})
+        state["startup_log"] = _log[-50:]
+
+        _evs = state.setdefault("recovery_events", [])
+        _evs.append({
+            "timestamp": now,
+            "type":      "CRASH",
+            "message":   f"Startup crash in {phase}: {err_msg[:120]}",
+        })
+        state["recovery_events"] = _evs[-50:]
+
+        _tmp = _RUNTIME_STATE_FILE + ".tmp"
+        with open(_tmp, "w") as _f:
+            json.dump(state, _f, indent=2)
+        os.replace(_tmp, _RUNTIME_STATE_FILE)
+    except Exception as _e2:
+        print(f"[WATCHDOG] Failed to write crash to runtime_state: {_e2}")
+
+    # ── 2. Write to logs/runtime_crash.log (plain text) ───────────────────────
+    try:
+        with open(_RUNTIME_CRASH_LOG, "a") as _f:
+            _f.write(f"\n{'='*60}\n")
+            _f.write(f"CRASH  {now}\n")
+            _f.write(f"Phase: {phase}\n")
+            _f.write(f"Error: {err_type}: {err_msg}\n")
+            _f.write(f"{'─'*60}\n")
+            _f.write(tb)
+            _f.write(f"{'='*60}\n")
+    except Exception as _e3:
+        print(f"[WATCHDOG] Failed to write runtime_crash.log: {_e3}")
+
+    # ── 3. Append to crash_log.jsonl ──────────────────────────────────────────
+    try:
+        entry = json.dumps({
+            "time":      now,
+            "context":   f"startup/{phase}",
+            "error":     err_type,
+            "message":   err_msg[:500],
+            "traceback": tb,
+        })
+        with open(_CRASH_LOG_JSONL, "a") as _f:
+            _f.write(entry + "\n")
+    except Exception:
+        pass
+
+
+# ── Configuration ──────────────────────────────────────────────────────────────
+
+CYCLE_SECONDS      = int(os.getenv("CYCLE_SECONDS", "300"))
+RETRY_DELAY        = int(os.getenv("RETRY_DELAY",   "30"))
+PAUSE_POLL_SECONDS = 30
+MAX_RETRIES_WARN   = 5
+CRITICAL_THRESHOLD = 10
+
+# ── Shutdown flag ──────────────────────────────────────────────────────────────
 
 _shutdown = False
 
@@ -97,28 +196,16 @@ signal.signal(signal.SIGTERM, _handle_signal)
 signal.signal(signal.SIGINT,  _handle_signal)
 
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-
+# ── Helpers ────────────────────────────────────────────────────────────────────
 
 def _sleep_interruptible(seconds: float) -> None:
-    """Sleep in 1-second increments so SIGTERM is handled quickly."""
     elapsed = 0.0
     while elapsed < seconds and not _shutdown:
         time.sleep(min(1.0, seconds - elapsed))
         elapsed += 1.0
 
 
-def _sleep_with_control_check(seconds: float) -> None:
-    """
-    Sleep but check the control file every 5 seconds.
-
-    Breaks early if:
-      - SIGTERM / SIGINT received (_shutdown flag)
-      - Control command changes away from "running"
-    """
+def _sleep_with_control_check(seconds: float, get_cmd_fn) -> None:
     global _shutdown
     elapsed = 0.0
     while elapsed < seconds and not _shutdown:
@@ -126,264 +213,97 @@ def _sleep_with_control_check(seconds: float) -> None:
         elapsed += 5.0
         if not _shutdown:
             try:
-                cmd = get_command()
+                cmd = get_cmd_fn()
             except Exception:
                 cmd = "running"
             if cmd != "running":
                 break
 
 
-# ── Control command transitions ───────────────────────────────────────────────
+# ── Cycle runner ───────────────────────────────────────────────────────────────
 
-def _on_command_change(old_cmd: str, new_cmd: str, runtime: dict) -> None:
-    if new_cmd == "paused":
-        record_paused(runtime)
-        print(f"[WATCHDOG] Bot PAUSED at {_now()} (dashboard control)")
-        try:
-            send_message(
-                f"⏸ XAUUSD BOT PAUSED\n\n"
-                f"⏰ Time:   {_now()}\n"
-                f"⏱ Uptime: {format_uptime(runtime)}\n"
-                f"💬 By:     Dashboard control\n\n"
-                f"Trading cycles are suspended.\n"
-                f"Use the dashboard to resume."
-            )
-        except Exception as e:
-            print(f"[WATCHDOG] Pause alert failed: {e}")
-
-    elif new_cmd == "running" and old_cmd == "paused":
-        record_resumed(runtime)
-        print(f"[WATCHDOG] Bot RESUMED at {_now()} (dashboard control)")
-        try:
-            send_message(
-                f"▶️ XAUUSD BOT RESUMED\n\n"
-                f"⏰ Time:   {_now()}\n"
-                f"⏱ Uptime: {format_uptime(runtime)}\n"
-                f"💬 By:     Dashboard control\n\n"
-                f"Trading cycles have resumed normally."
-            )
-        except Exception as e:
-            print(f"[WATCHDOG] Resume alert failed: {e}")
-
-    elif new_cmd == "stop":
-        print(f"[WATCHDOG] STOP requested at {_now()} (dashboard control)")
-        record_shutdown(runtime)
-        save_runtime_state(runtime)
-        try:
-            send_message(
-                f"🛑 XAUUSD BOT STOPPED\n\n"
-                f"⏰ Time:   {_now()}\n"
-                f"⏱ Uptime: {format_uptime(runtime)}\n"
-                f"💬 By:     Dashboard control\n\n"
-                f"The bot shut down cleanly.\n"
-                f"Restart it from the dashboard when ready."
-            )
-        except Exception as e:
-            print(f"[WATCHDOG] Stop alert failed: {e}")
-
-    elif new_cmd == "emergency_stop":
-        print(f"[WATCHDOG] EMERGENCY STOP at {_now()} (dashboard control)")
-        record_shutdown(runtime)
-        save_runtime_state(runtime)
-        try:
-            send_message(
-                f"🆘 EMERGENCY STOP ACTIVATED\n\n"
-                f"⏰ Time:   {_now()}\n"
-                f"⏱ Uptime: {format_uptime(runtime)}\n"
-                f"💬 By:     Dashboard control\n\n"
-                f"⚠️ All trading has been halted immediately.\n"
-                f"Restart the bot from the dashboard when ready."
-            )
-        except Exception as e:
-            print(f"[WATCHDOG] Emergency stop alert failed: {e}")
-
-
-# ── MT5 Auto-Reconnect (enhanced) ─────────────────────────────────────────────
-
-def _try_mt5_reconnect(runtime: dict, monitor: StabilityMonitor) -> None:
-    """
-    Attempt to reconnect to the MT5 terminal with backoff.
-
-    Enhanced version: tracks attempts via StabilityMonitor, applies
-    exponential backoff, sends Telegram alerts on success/failure,
-    and activates Safe Mode if max retries are exceeded.
-    In simulation mode this is a harmless no-op.
-    """
-    try:
-        conn = mt5_connector.connect()
-        mode = conn.get("mode", "simulation")
-
-        if mode == "simulation":
-            monitor.record_mt5_ok("Simulation mode — no real connection needed")
-            return
-
-        attempt_num = monitor.get_mt5_reconnect_attempts() + 1
-
-        # Backoff delay before this attempt
-        from stability_monitor import MT5_RECONNECT_BACKOFF_S
-        backoff_idx = min(attempt_num - 1, len(MT5_RECONNECT_BACKOFF_S) - 1)
-        backoff = MT5_RECONNECT_BACKOFF_S[backoff_idx]
-        if attempt_num > 1:
-            print(f"[WATCHDOG] MT5 reconnect attempt #{attempt_num} — "
-                  f"waiting {backoff}s backoff...")
-            _sleep_interruptible(backoff)
-
-        if _shutdown:
-            return
-
-        # Re-attempt connection
-        conn = mt5_connector.connect()
-
-        if conn["success"]:
-            account = conn.get("account", {})
-            detail = (f"server={account.get('server','?')} "
-                      f"account=#{account.get('login','?')}")
-            monitor.record_mt5_reconnect_attempt(success=True, detail=detail)
-            monitor.reset_mt5_reconnect_attempts()
-            record_health_check(runtime, ok=True, note="MT5 reconnected OK")
-            try:
-                send_message(
-                    f"🔌 MT5 RECONNECTED\n\n"
-                    f"⏰ Time:       {_now()}\n"
-                    f"🖥 Server:     {account.get('server', '?')}\n"
-                    f"💳 Account:    #{account.get('login', '?')}\n"
-                    f"🔁 Attempt:    #{attempt_num}\n"
-                    f"✅ Connection restored."
-                )
-            except Exception:
-                pass
-        else:
-            err_msg = conn.get("message", "unknown error")
-            monitor.record_mt5_reconnect_attempt(success=False, detail=err_msg)
-            record_health_check(runtime, ok=False, note=f"MT5 reconnect failed: {err_msg}")
-
-            from stability_monitor import MT5_RECONNECT_MAX_RETRIES
-            if attempt_num >= MT5_RECONNECT_MAX_RETRIES:
-                try:
-                    send_message(
-                        f"🆘 MT5 RECONNECT EXHAUSTED\n\n"
-                        f"⏰ Time:       {_now()}\n"
-                        f"❌ Error:      {err_msg[:200]}\n"
-                        f"🔁 Attempts:   {attempt_num}/{MT5_RECONNECT_MAX_RETRIES}\n\n"
-                        f"⚡ SAFE MODE has been activated.\n"
-                        f"New operations are blocked until MT5 is restored."
-                    )
-                except Exception:
-                    pass
-            else:
-                try:
-                    send_message(
-                        f"⚠️ MT5 RECONNECT FAILED\n\n"
-                        f"⏰ Time:       {_now()}\n"
-                        f"❌ Error:      {err_msg[:200]}\n"
-                        f"🔁 Attempt:    #{attempt_num}/{MT5_RECONNECT_MAX_RETRIES}\n"
-                        f"🕐 Next retry after {MT5_RECONNECT_BACKOFF_S[min(attempt_num, len(MT5_RECONNECT_BACKOFF_S)-1)]}s"
-                    )
-                except Exception:
-                    pass
-
-    except Exception as e:
-        detail = str(e)
-        print(f"[WATCHDOG] MT5 reconnect error: {detail}")
-        try:
-            monitor.record_mt5_reconnect_attempt(success=False, detail=detail)
-        except Exception:
-            pass
-        record_health_check(runtime, ok=False, note=f"MT5 reconnect exception: {detail}")
-
-
-# ── Cycle runner ──────────────────────────────────────────────────────────────
-
-def _run_cycle(runtime: dict, monitor: StabilityMonitor) -> bool:
-    """
-    Execute one paper-trading cycle.
-
-    Returns True on success, False on any exception.
-    Also updates the StabilityMonitor with the result.
-    """
-    # ── Safe Mode check: skip trading if active ───────────────────────────────
-    if monitor.is_safe_mode():
+def _run_cycle(runtime: dict, monitor, paper_trading_mod, log_crash_fn,
+               save_runtime_fn, record_crash_fn, record_health_fn,
+               record_last_cycle_fn, record_recovery_fn, get_recent_crashes_fn,
+               send_message_fn, format_uptime_fn) -> bool:
+    if monitor and monitor.is_safe_mode():
         state = monitor.get_state()
         reason = state.get("safe_mode_reason", "unknown")
         print(f"[WATCHDOG] ⚡ SAFE MODE ACTIVE — skipping cycle. Reason: {reason}")
-        # Still count as a "skipped" cycle in runtime state
-        record_health_check(runtime, ok=False,
-                             note=f"Skipped (SAFE MODE): {reason[:100]}")
+        record_health_fn(runtime, ok=False, note=f"Skipped (SAFE MODE): {reason[:100]}")
         return False
 
     try:
-        paper_trading.main()
+        paper_trading_mod.main()
 
-        # ── Success ──────────────────────────────────────────────────────────
         was_failing = runtime.get("consecutive_failures", 0) > 0
-        record_health_check(runtime, ok=True, note="cycle OK")
-        record_last_cycle(runtime)
-        monitor.record_cycle_ok()
+        record_health_fn(runtime, ok=True, note="cycle OK")
+        record_last_cycle_fn(runtime)
+        if monitor:
+            monitor.record_cycle_ok()
 
         if was_failing:
-            record_recovery(runtime, "Cycle completed successfully after failures")
-            send_message(
-                f"✅ BOT RECOVERED\n\n"
-                f"⏰ Time:    {_now()}\n"
-                f"⏱ Uptime:  {format_uptime(runtime)}\n"
-                f"🔄 Run #:   {runtime['restart_count']}\n"
-                f"📊 Total crashes all-time: {runtime['total_crashes']}\n\n"
-                f"The bot has resumed normal operation."
-            )
+            record_recovery_fn(runtime, "Cycle completed successfully after failures")
+            try:
+                send_message_fn(
+                    f"✅ BOT RECOVERED\n\n"
+                    f"⏰ Time:   {_now_str()}\n"
+                    f"🔄 Run #:  {runtime['restart_count']}\n"
+                    f"📊 Total crashes: {runtime['total_crashes']}\n\n"
+                    f"The bot has resumed normal operation."
+                )
+            except Exception:
+                pass
         return True
 
     except Exception as e:
-        # ── Failure ──────────────────────────────────────────────────────────
         err_str = str(e) or type(e).__name__
         tb_str  = traceback.format_exc()
         print(f"[WATCHDOG] Cycle error: {err_str}\n{tb_str}")
 
-        log_crash(e, context="paper_trading_cycle")
-        record_crash(runtime, err_str)
-        record_health_check(runtime, ok=False, note=err_str[:120])
-        save_runtime_state(runtime)
-        monitor.record_cycle_fail(err_str)
+        # Save full traceback to runtime_crash.log
+        try:
+            with open(_RUNTIME_CRASH_LOG, "a") as _f:
+                _f.write(f"\n{'='*60}\n")
+                _f.write(f"CYCLE CRASH  {_now_str()}\n")
+                _f.write(f"Error: {type(e).__name__}: {err_str}\n")
+                _f.write(f"{'─'*60}\n")
+                _f.write(tb_str)
+                _f.write(f"{'='*60}\n")
+        except Exception:
+            pass
+
+        log_crash_fn(e, context="paper_trading_cycle")
+        record_crash_fn(runtime, err_str)
+        record_health_fn(runtime, ok=False, note=err_str[:120])
+        save_runtime_fn(runtime)
+        if monitor:
+            monitor.record_cycle_fail(err_str)
 
         failures = runtime.get("consecutive_failures", 0)
 
         if failures == 1:
             try:
-                send_message(
+                send_message_fn(
                     f"⚠️ BOT CYCLE FAILED — Retrying\n\n"
-                    f"⏰ Time:    {_now()}\n"
-                    f"❌ Error:   {err_str[:250]}\n"
+                    f"⏰ Time:   {_now_str()}\n"
+                    f"❌ Error:  {err_str[:250]}\n"
                     f"🔁 Retry in {RETRY_DELAY}s\n\n"
-                    f"⏱ Uptime:  {format_uptime(runtime)}"
+                    f"⏱ Uptime: {format_uptime_fn(runtime)}"
                 )
             except Exception:
                 pass
-
         elif failures == MAX_RETRIES_WARN:
             try:
-                recent = get_recent_crashes(3)
+                recent = get_recent_crashes_fn(3)
                 errors = "\n".join(f"  • {c['error']}: {c['message'][:80]}" for c in recent)
-                send_message(
+                send_message_fn(
                     f"🚨 BOT REPEATED FAILURES ({failures} in a row)\n\n"
-                    f"⏰ Time:    {_now()}\n"
+                    f"⏰ Time:   {_now_str()}\n"
                     f"📊 Recent errors:\n{errors}\n\n"
                     f"📈 Total crashes: {runtime['total_crashes']}\n"
-                    f"⏱ Uptime:  {format_uptime(runtime)}\n\n"
+                    f"⏱ Uptime: {format_uptime_fn(runtime)}\n\n"
                     f"The bot is still running and retrying automatically."
-                )
-            except Exception:
-                pass
-
-        elif failures >= CRITICAL_THRESHOLD and failures % 5 == 0:
-            try:
-                safe_note = " | ⚡ SAFE MODE ACTIVE" if monitor.is_safe_mode() else ""
-                send_message(
-                    f"🆘 CRITICAL — BOT UNSTABLE ({failures} consecutive failures){safe_note}\n\n"
-                    f"⏰ Time:    {_now()}\n"
-                    f"❌ Last error: {err_str[:200]}\n"
-                    f"📊 Total crashes: {runtime['total_crashes']}\n"
-                    f"⏱ Uptime:  {format_uptime(runtime)}\n\n"
-                    f"Manual intervention may be required.\n"
-                    f"Check logs/crash_log.jsonl for full tracebacks."
                 )
             except Exception:
                 pass
@@ -391,241 +311,391 @@ def _run_cycle(runtime: dict, monitor: StabilityMonitor) -> bool:
         return False
 
 
-# ── Startup alert ─────────────────────────────────────────────────────────────
-
-def _get_quick_price() -> str:
-    try:
-        import yfinance as yf
-        ticker = yf.Ticker("GC=F")
-        hist = ticker.history(period="1d", interval="5m")
-        if not hist.empty:
-            price = hist["Close"].iloc[-1]
-            return f"${price:,.2f}"
-    except Exception:
-        pass
-    return "—"
-
-
-def _get_active_strategies() -> str:
-    try:
-        import json
-        stats_file = os.path.join("trades", "strategy_stats.json")
-        with open(stats_file) as f:
-            data = json.load(f)
-        strategies = data.get("strategies", {})
-        active = [
-            k.replace("_", " ").title()
-            for k, v in strategies.items()
-            if isinstance(v, dict) and v.get("effectively_enabled", True)
-        ]
-        return ", ".join(active) if active else "All enabled"
-    except Exception:
-        return "Trend Following, Mean Reversion, Breakout Momentum"
-
-
-def _send_startup_alert(runtime: dict, diag: dict | None = None) -> None:
-    prev_runs    = runtime["restart_count"]
-    prev_crashes = runtime["total_crashes"]
-
-    if prev_runs > 1:
-        history = f"🔄 Run #{prev_runs}  •  💥 Lifetime crashes: {prev_crashes}\n"
-        if runtime.get("last_crash_at"):
-            history += f"⏱ Last crash: {runtime['last_crash_at']}\n"
-    else:
-        history = "🆕 First run — no prior crash history.\n"
-
-    price      = _get_quick_price()
-    strategies = _get_active_strategies()
-
-    config_note = ""
-    if diag and not diag["telegram"]["ok"]:
-        config_note = "⚠️ Note: Telegram credentials may be incomplete.\n"
-
-    send_message(
-        f"🤖 XAUUSD BOT ONLINE\n"
-        f"{'─' * 28}\n"
-        f"⏰ Started:    {_now()}\n"
-        f"💰 Mode:       Paper Trading\n"
-        f"📊 XAUUSD:     {price}\n"
-        f"🧠 Strategies: {strategies}\n"
-        f"🔁 Cycle:      Every {CYCLE_SECONDS // 60} min\n"
-        f"🛡 Stability:  Monitor active\n"
-        f"{'─' * 28}\n"
-        f"{history}"
-        f"{'─' * 28}\n"
-        f"✅ Monitoring active — dashboard is live.\n"
-        f"{config_note}"
-    )
-
-
-# ── Main loop ─────────────────────────────────────────────────────────────────
+# ── Main entry point ───────────────────────────────────────────────────────────
 
 def main():
     global _shutdown
-    print(f"[WATCHDOG] XAUUSD bot watchdog starting at {_now()}")
+
+    print(f"[WATCHDOG] XAUUSD bot watchdog starting at {_now_str()}")
+    _write_phase_raw("STARTING", "Watchdog process launched")
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 1: Environment repair (optional — stdlib only)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 1/8: Loading env_repair")
+    print("[WATCHDOG] [1/8] Loading env_repair...")
+    try:
+        from env_repair import repair_environment
+        repair_environment()
+        print("[WATCHDOG] [1/8] env_repair OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        print(f"[WATCHDOG] [1/8] env_repair warning (non-fatal): {_e}")
+        # env_repair is optional — continue
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 2: Core runtime state module (REQUIRED — crash if missing)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 2/8: Loading runtime_state")
+    print("[WATCHDOG] [2/8] Loading runtime_state...")
+    try:
+        from runtime_state import (
+            load_runtime_state, save_runtime_state,
+            record_startup, record_crash, record_recovery,
+            record_health_check, record_shutdown, record_paused,
+            record_resumed, record_last_cycle, record_startup_phase,
+            record_startup_error, format_uptime, get_health_summary,
+        )
+        print("[WATCHDOG] [2/8] runtime_state OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("runtime_state", _e, _tb)
+        sys.exit(1)
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 3: Config (REQUIRED)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 3/8: Loading config")
+    print("[WATCHDOG] [3/8] Loading config...")
+    try:
+        import config  # noqa: F401 — validates all settings
+        print("[WATCHDOG] [3/8] config OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("config", _e, _tb)
+        sys.exit(1)
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 4: Crash logger (optional but important)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 4/8: Loading crash_logger")
+    print("[WATCHDOG] [4/8] Loading crash_logger...")
+    log_crash_fn        = None
+    get_recent_crashes_fn = None
+    try:
+        from crash_logger import log_crash, get_recent_crashes
+        log_crash_fn          = log_crash
+        get_recent_crashes_fn = get_recent_crashes
+        print("[WATCHDOG] [4/8] crash_logger OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("crash_logger", _e, _tb)
+        # Non-fatal: define stubs
+        def log_crash_fn(e, context=""): pass
+        def get_recent_crashes_fn(n=5): return []
+        print(f"[WATCHDOG] [4/8] crash_logger unavailable (stub): {_e}")
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 5: Telegram (optional — bot works without it)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 5/8: Loading telegram_bot")
+    print("[WATCHDOG] [5/8] Loading telegram_bot...")
+    send_message_fn = None
+    try:
+        from telegram_bot import send_message
+        send_message_fn = send_message
+        print("[WATCHDOG] [5/8] telegram_bot OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("telegram_bot", _e, _tb)
+        def send_message_fn(msg): return {"ok": False, "error": "telegram unavailable"}
+        print(f"[WATCHDOG] [5/8] telegram_bot unavailable (stub): {_e}")
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 6: Bot control + diagnostics (optional)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 6/8: Loading bot_control + diagnostics")
+    print("[WATCHDOG] [6/8] Loading bot_control + diagnostics...")
+    load_control_fn  = None
+    get_command_fn   = None
+    run_diag_fn      = None
+    write_health_fn  = None
+    try:
+        from bot_control import load_control, get_command
+        load_control_fn = load_control
+        get_command_fn  = get_command
+        print("[WATCHDOG] [6/8] bot_control OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("bot_control", _e, _tb)
+        def load_control_fn(): return {"command": "running"}
+        def get_command_fn(): return "running"
+        print(f"[WATCHDOG] [6/8] bot_control unavailable (stub): {_e}")
+
+    try:
+        from diagnostics import run_startup_diagnostics
+        run_diag_fn = run_startup_diagnostics
+    except Exception as _e:
+        print(f"[WATCHDOG] [6/8] diagnostics unavailable: {_e}")
+
+    try:
+        from config_health import write_health
+        write_health_fn = write_health
+    except Exception as _e:
+        print(f"[WATCHDOG] [6/8] config_health unavailable: {_e}")
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 7: Stability monitor (optional)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 7/8: Loading StabilityMonitor")
+    print("[WATCHDOG] [7/8] Loading StabilityMonitor...")
+    monitor = None
+    try:
+        from stability_monitor import StabilityMonitor
+        monitor = StabilityMonitor()
+        monitor.mark_watchdog_alive()
+        monitor.update_heartbeat(force=True)
+        print("[WATCHDOG] [7/8] StabilityMonitor OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("StabilityMonitor", _e, _tb)
+        print(f"[WATCHDOG] [7/8] StabilityMonitor unavailable (stub): {_e}")
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # PHASE 8: Paper trading + MT5 (REQUIRED for trading cycles)
+    # ──────────────────────────────────────────────────────────────────────────
+    _write_phase_raw("CONNECTING", "Step 8/8: Loading paper_trading + mt5_connector")
+    print("[WATCHDOG] [8/8] Loading paper_trading + mt5_connector...")
+    paper_trading_mod = None
+    mt5_connector_mod = None
+
+    try:
+        import paper_trading
+        paper_trading_mod = paper_trading
+        print("[WATCHDOG] [8/8] paper_trading OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("paper_trading", _e, _tb)
+        # FATAL — without paper_trading we cannot run cycles
+        # Write full crash and exit cleanly (no silent sys.exit)
+        print(f"[WATCHDOG] [8/8] FATAL: paper_trading failed to import: {_e}")
+        print("[WATCHDOG] Cannot start without paper_trading. Exiting.")
+        raise RuntimeError(f"paper_trading import failed: {_e}") from _e
+
+    try:
+        import mt5_connector
+        mt5_connector_mod = mt5_connector
+        print("[WATCHDOG] [8/8] mt5_connector OK")
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        _write_crash_raw("mt5_connector", _e, _tb)
+        print(f"[WATCHDOG] [8/8] mt5_connector unavailable (simulation mode): {_e}")
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # All modules loaded — now initialize state
+    # ──────────────────────────────────────────────────────────────────────────
 
     # Run startup diagnostics
     diag = None
-    try:
-        diag = run_startup_diagnostics()
-    except Exception as e:
-        print(f"[WATCHDOG] Diagnostics error: {e}")
+    if run_diag_fn:
+        try:
+            diag = run_diag_fn()
+            print("[WATCHDOG] Startup diagnostics complete")
+        except Exception as _e:
+            print(f"[WATCHDOG] Diagnostics error (non-fatal): {_e}")
 
-    # Write config health file
-    try:
-        from config_health import write_health
-        write_health()
-        print("[WATCHDOG] Config health written to trades/config_health.json")
-    except Exception as e:
-        print(f"[WATCHDOG] Config health write failed: {e}")
+    # Config health
+    if write_health_fn:
+        try:
+            write_health_fn()
+            print("[WATCHDOG] Config health written")
+        except Exception as _e:
+            print(f"[WATCHDOG] Config health error (non-fatal): {_e}")
 
-    # Initialize stability monitor
-    monitor = StabilityMonitor()
-    monitor.mark_watchdog_alive()
-    monitor.update_heartbeat(force=True)
-    print("[WATCHDOG] Stability monitor initialized")
-
-    # Load (or create) persistent runtime state
+    # Load / create runtime state
     runtime = load_runtime_state()
     record_startup(runtime)
     save_runtime_state(runtime)
 
+    # ─── Mark RUNNING ─────────────────────────────────────────────────────────
+    _write_phase_raw("RUNNING", "All modules loaded — entering trading loop")
+    print(f"[WATCHDOG] ✅ All subsystems online — entering main loop")
+
     # Send startup Telegram alert
     try:
-        _send_startup_alert(runtime, diag=diag)
-        monitor.record_telegram_ok()
-    except Exception as e:
-        print(f"[WATCHDOG] Startup alert failed: {e}")
-        monitor.record_telegram_fail(str(e))
+        prev_runs    = runtime["restart_count"]
+        prev_crashes = runtime["total_crashes"]
+        history = (
+            f"🆕 First run — no prior crash history.\n" if prev_runs <= 1
+            else f"🔄 Run #{prev_runs}  •  💥 Lifetime crashes: {prev_crashes}\n"
+        )
+        send_message_fn(
+            f"🤖 XAUUSD BOT ONLINE\n"
+            f"{'─'*28}\n"
+            f"⏰ Started:   {_now_str()}\n"
+            f"💰 Mode:      Paper Trading\n"
+            f"🔁 Cycle:     Every {CYCLE_SECONDS // 60} min\n"
+            f"🛡 Stability: Monitor {'active' if monitor else 'unavailable'}\n"
+            f"{'─'*28}\n"
+            f"{history}"
+            f"✅ Monitoring active — dashboard is live.\n"
+        )
+        if monitor:
+            monitor.record_telegram_ok()
+    except Exception as _e:
+        print(f"[WATCHDOG] Startup alert failed (non-fatal): {_e}")
+        if monitor:
+            try:
+                monitor.record_telegram_fail(str(_e))
+            except Exception:
+                pass
 
     print(f"[WATCHDOG] Loop started — cycle every {CYCLE_SECONDS}s, retry after {RETRY_DELAY}s")
 
     _last_cmd = "running"
 
+    # ──────────────────────────────────────────────────────────────────────────
+    # MAIN LOOP
+    # ──────────────────────────────────────────────────────────────────────────
     while not _shutdown:
-        # ── 1. Mark watchdog as alive ─────────────────────────────────────────
-        monitor.mark_watchdog_alive()
-
-        # ── 2. Check if Safe Mode should auto-clear ───────────────────────────
-        cleared = monitor.maybe_auto_clear_safe_mode()
-        if cleared:
-            print(f"[WATCHDOG] Safe mode auto-cleared at {_now()}")
+        # 1. Mark watchdog alive
+        if monitor:
             try:
-                send_message(
-                    f"✅ SAFE MODE AUTO-CLEARED\n\n"
-                    f"⏰ Time: {_now()}\n"
-                    f"The bot has resumed normal operation after the "
-                    f"auto-clear timeout. Verify system health in the dashboard."
-                )
-                monitor.record_telegram_ok()
-            except Exception as e:
-                monitor.record_telegram_fail(str(e))
+                monitor.mark_watchdog_alive()
+            except Exception:
+                pass
 
-        # ── 3. Check bridge health ────────────────────────────────────────────
-        try:
-            bridge_result = monitor.check_bridge()
-            if bridge_result.get("stale"):
-                print(f"[WATCHDOG] Bridge: {bridge_result['detail']}")
-        except Exception as e:
-            print(f"[WATCHDOG] Bridge check error: {e}")
+        # 2. Check safe-mode auto-clear
+        if monitor:
+            try:
+                cleared = monitor.maybe_auto_clear_safe_mode()
+                if cleared:
+                    print(f"[WATCHDOG] Safe mode auto-cleared at {_now_str()}")
+                    try:
+                        send_message_fn(
+                            f"✅ SAFE MODE AUTO-CLEARED\n\n"
+                            f"⏰ Time: {_now_str()}\n"
+                            f"The bot has resumed normal operation."
+                        )
+                    except Exception:
+                        pass
+            except Exception as _e:
+                print(f"[WATCHDOG] Safe mode check error: {_e}")
 
-        # ── 4. Update heartbeat ───────────────────────────────────────────────
-        try:
-            monitor.update_heartbeat()
-        except Exception as e:
-            print(f"[WATCHDOG] Heartbeat error: {e}")
+        # 3. Update heartbeat
+        if monitor:
+            try:
+                monitor.update_heartbeat()
+            except Exception as _e:
+                print(f"[WATCHDOG] Heartbeat error: {_e}")
 
-        # ── 5. Read the current dashboard control command ─────────────────────
+        # 4. Read control command
         try:
-            ctrl = load_control()
+            ctrl = load_control_fn()
             cmd  = ctrl.get("command", "running")
         except Exception:
             cmd = "running"
 
-        # ── 6. React to command transitions ───────────────────────────────────
+        # 5. React to command transitions
         if cmd != _last_cmd:
-            _on_command_change(_last_cmd, cmd, runtime)
+            _on_command_change(_last_cmd, cmd, runtime,
+                               save_runtime_state, send_message_fn,
+                               record_paused, record_resumed, record_shutdown,
+                               format_uptime)
             _last_cmd = cmd
             save_runtime_state(runtime)
 
-        # ── 7. Stop or Emergency stop ─────────────────────────────────────────
+        # 6. Stop / emergency stop
         if cmd in ("stop", "emergency_stop") or _shutdown:
             _shutdown = True
             break
 
-        # ── 8. Paused ─────────────────────────────────────────────────────────
+        # 7. Paused
         if cmd == "paused":
-            print(f"[WATCHDOG] Paused — holding at {_now()}")
-            _sleep_with_control_check(PAUSE_POLL_SECONDS)
+            print(f"[WATCHDOG] Paused — holding at {_now_str()}")
+            _sleep_with_control_check(PAUSE_POLL_SECONDS, get_command_fn)
             continue
 
-        # ── 9. Running — execute one trading cycle ────────────────────────────
+        # 8. Running — execute one trading cycle
         cycle_start = time.time()
-
-        safe_note = " | ⚡SAFE MODE" if monitor.is_safe_mode() else ""
-        print(
-            f"[WATCHDOG] Running cycle at {_now()} "
-            f"(uptime: {format_uptime(runtime)}, "
-            f"failures: {runtime.get('consecutive_failures', 0)}){safe_note}"
+        success = _run_cycle(
+            runtime, monitor, paper_trading_mod,
+            log_crash_fn, save_runtime_state,
+            record_crash, record_health_check,
+            record_last_cycle, record_recovery,
+            get_recent_crashes_fn, send_message_fn, format_uptime,
         )
-        print(f"[WATCHDOG] Components: {monitor.status_line()}")
 
-        success = _run_cycle(runtime, monitor)
         save_runtime_state(runtime)
 
-        if not success and not monitor.is_safe_mode():
-            _try_mt5_reconnect(runtime, monitor)
-            wait = RETRY_DELAY
-        elif success:
-            # Reset MT5 reconnect counter on successful cycle
-            monitor.reset_mt5_reconnect_attempts()
-            monitor.record_mt5_ok("Cycle completed OK")
-            elapsed = time.time() - cycle_start
-            wait    = max(0.0, CYCLE_SECONDS - elapsed)
-        else:
-            # Safe mode active — wait longer before re-checking
-            wait = RETRY_DELAY * 2
+        # 9. Wait until next cycle (or retry delay on failure)
+        cycle_elapsed = time.time() - cycle_start
+        wait = max(0.0, (CYCLE_SECONDS if success else RETRY_DELAY) - cycle_elapsed)
+        if wait > 0:
+            _sleep_with_control_check(wait, get_command_fn)
 
-        if not _shutdown:
-            print(f"[WATCHDOG] Waiting {wait:.0f}s until next cycle...")
-            _sleep_with_control_check(wait)
+    # ─── Clean shutdown ────────────────────────────────────────────────────────
+    record_shutdown(runtime)
+    save_runtime_state(runtime)
+    print(f"[WATCHDOG] Clean shutdown at {_now_str()}")
 
-    # ── Clean shutdown ────────────────────────────────────────────────────────
-    print(f"[WATCHDOG] Shutting down cleanly at {_now()}")
-
-    if runtime.get("status") != "stopped":
-        record_shutdown(runtime)
-        save_runtime_state(runtime)
-
-    # Final heartbeat — mark bot as dead
     try:
-        import json
-        heartbeat_file = os.path.join("trades", "heartbeat.json")
-        with open(heartbeat_file) as f:
-            hb = json.load(f)
-        hb["bot_alive"]      = False
-        hb["watchdog_alive"] = False
-        hb["engine_alive"]   = False
-        hb["last_heartbeat"] = _now()
-        with open(heartbeat_file, "w") as f:
-            json.dump(hb, f, indent=2)
+        send_message_fn(
+            f"🛑 XAUUSD BOT STOPPED\n\n"
+            f"⏰ Time:   {_now_str()}\n"
+            f"⏱ Uptime: {format_uptime(runtime)}\n"
+            f"💬 By:     Dashboard control\n\n"
+            f"The bot shut down cleanly.\n"
+            f"Restart it from the dashboard when ready."
+        )
     except Exception:
         pass
 
-    try:
-        send_message(
-            f"🛑 XAUUSD BOT STOPPED\n\n"
-            f"⏰ Time:      {_now()}\n"
-            f"⏱ Uptime:    {format_uptime(runtime)}\n"
-            f"🔄 Run #:     {runtime['restart_count']}\n"
-            f"💥 Lifetime crashes: {runtime['total_crashes']}\n\n"
-            f"The bot was shut down cleanly."
-        )
-    except Exception as e:
-        print(f"[WATCHDOG] Shutdown alert failed: {e}")
 
-    print("[WATCHDOG] Shutdown complete.")
+def _on_command_change(old_cmd, new_cmd, runtime,
+                       save_runtime_fn, send_message_fn,
+                       record_paused_fn, record_resumed_fn, record_shutdown_fn,
+                       format_uptime_fn):
+    if new_cmd == "paused":
+        record_paused_fn(runtime)
+        print(f"[WATCHDOG] Bot PAUSED at {_now_str()}")
+        try:
+            send_message_fn(
+                f"⏸ XAUUSD BOT PAUSED\n\n"
+                f"⏰ Time:   {_now_str()}\n"
+                f"⏱ Uptime: {format_uptime_fn(runtime)}\n"
+                f"Trading cycles suspended."
+            )
+        except Exception:
+            pass
+    elif new_cmd == "running" and old_cmd == "paused":
+        record_resumed_fn(runtime)
+        print(f"[WATCHDOG] Bot RESUMED at {_now_str()}")
+        try:
+            send_message_fn(
+                f"▶️ XAUUSD BOT RESUMED\n\n"
+                f"⏰ Time:   {_now_str()}\n"
+                f"⏱ Uptime: {format_uptime_fn(runtime)}\n"
+                f"Trading cycles resumed."
+            )
+        except Exception:
+            pass
+    elif new_cmd in ("stop", "emergency_stop"):
+        label = "EMERGENCY STOP" if new_cmd == "emergency_stop" else "STOP"
+        icon  = "🆘" if new_cmd == "emergency_stop" else "🛑"
+        print(f"[WATCHDOG] {label} requested at {_now_str()}")
+        record_shutdown_fn(runtime)
+        save_runtime_fn(runtime)
+        try:
+            send_message_fn(
+                f"{icon} XAUUSD BOT {label}\n\n"
+                f"⏰ Time:   {_now_str()}\n"
+                f"⏱ Uptime: {format_uptime_fn(runtime)}\n"
+                f"Bot stopped via dashboard."
+            )
+        except Exception:
+            pass
 
+
+# ── Entry point ────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as _top_err:
+        _top_tb = traceback.format_exc()
+        _write_crash_raw("top_level", _top_err, _top_tb)
+        print(f"[WATCHDOG] FATAL top-level exception: {_top_err}")
+        sys.exit(1)

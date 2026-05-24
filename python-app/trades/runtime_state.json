@@ -1,34 +1,14 @@
 {
-  "status": "stopped",
-  "start_time": "2026-05-24 12:36:45 UTC",
-  "start_timestamp": 1779626205.10552,
-  "restart_count": 30,
-  "total_crashes": 0,
-  "last_crash_at": null,
-  "last_crash_reason": null,
+  "status": "running",
+  "start_time": "2026-05-24 17:57:54 UTC",
+  "start_timestamp": 1779645474.50958,
+  "restart_count": 32,
+  "total_crashes": 1,
+  "last_crash_at": "2026-05-24 17:56:47 UTC",
+  "last_crash_reason": "Startup crash in StabilityMonitor: invalid syntax (stability_monitor.py, line 489)",
   "consecutive_failures": 0,
-  "last_healthy_at": "2026-05-24 12:36:45 UTC",
+  "last_healthy_at": "2026-05-24 17:57:55 UTC",
   "recovery_events": [
-    {
-      "timestamp": "2026-05-23 08:46:16 UTC",
-      "type": "STARTUP",
-      "message": "Bot started (run #2)"
-    },
-    {
-      "timestamp": "2026-05-23 08:46:49 UTC",
-      "type": "STARTUP",
-      "message": "Bot started (run #3)"
-    },
-    {
-      "timestamp": "2026-05-23 08:47:18 UTC",
-      "type": "STARTUP",
-      "message": "Bot started (run #4)"
-    },
-    {
-      "timestamp": "2026-05-23 08:47:18 UTC",
-      "type": "PAUSED",
-      "message": "Bot paused via dashboard control"
-    },
     {
       "timestamp": "2026-05-23 08:47:48 UTC",
       "type": "RESUMED",
@@ -258,6 +238,26 @@
       "timestamp": "2026-05-24 12:36:45 UTC",
       "type": "SHUTDOWN",
       "message": "Bot stopped cleanly"
+    },
+    {
+      "timestamp": "2026-05-24 17:56:47 UTC",
+      "type": "CRASH",
+      "message": "Startup crash in StabilityMonitor: invalid syntax (stability_monitor.py, line 489)"
+    },
+    {
+      "timestamp": "2026-05-24 17:56:47 UTC",
+      "type": "STARTUP",
+      "message": "Bot started (run #31)"
+    },
+    {
+      "timestamp": "2026-05-24 17:57:44 UTC",
+      "type": "SHUTDOWN",
+      "message": "Bot stopped cleanly"
+    },
+    {
+      "timestamp": "2026-05-24 17:57:54 UTC",
+      "type": "STARTUP",
+      "message": "Bot started (run #32)"
     }
   ],
   "health_checks": [
@@ -715,9 +715,119 @@
       "time": "2026-05-24 06:29:51 UTC",
       "status": "ok",
       "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 17:56:49 UTC",
+      "status": "ok",
+      "note": "cycle OK"
+    },
+    {
+      "time": "2026-05-24 17:57:55 UTC",
+      "status": "ok",
+      "note": "cycle OK"
     }
   ],
-  "last_cycle_at": "2026-05-24 06:29:51 UTC",
+  "last_cycle_at": "2026-05-24 17:57:55 UTC",
   "paused_at": null,
-  "stop_timestamp": 1779640552.446
+  "stop_timestamp": 1779645464.216362,
+  "startup_error": null,
+  "startup_phase": "RUNNING",
+  "startup_log": [
+    {
+      "time": "2026-05-24 17:56:41 UTC",
+      "phase": "STARTING",
+      "detail": "Watchdog process launched"
+    },
+    {
+      "time": "2026-05-24 17:56:41 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 1/8: Loading env_repair"
+    },
+    {
+      "time": "2026-05-24 17:56:46 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 2/8: Loading runtime_state"
+    },
+    {
+      "time": "2026-05-24 17:56:47 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 3/8: Loading config"
+    },
+    {
+      "time": "2026-05-24 17:56:47 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 4/8: Loading crash_logger"
+    },
+    {
+      "time": "2026-05-24 17:56:47 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 5/8: Loading telegram_bot"
+    },
+    {
+      "time": "2026-05-24 17:56:47 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 6/8: Loading bot_control + diagnostics"
+    },
+    {
+      "time": "2026-05-24 17:56:47 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 7/8: Loading StabilityMonitor"
+    },
+    {
+      "time": "2026-05-24 17:56:47 UTC",
+      "phase": "CRASHED",
+      "detail": "SyntaxError: invalid syntax (stability_monitor.py, line 489)"
+    },
+    {
+      "time": "2026-05-24 17:56:47 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 8/8: Loading paper_trading + mt5_connector"
+    },
+    {
+      "time": "2026-05-24 17:57:51 UTC",
+      "phase": "STARTING",
+      "detail": "Watchdog process launched"
+    },
+    {
+      "time": "2026-05-24 17:57:51 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 1/8: Loading env_repair"
+    },
+    {
+      "time": "2026-05-24 17:57:53 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 2/8: Loading runtime_state"
+    },
+    {
+      "time": "2026-05-24 17:57:53 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 3/8: Loading config"
+    },
+    {
+      "time": "2026-05-24 17:57:53 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 4/8: Loading crash_logger"
+    },
+    {
+      "time": "2026-05-24 17:57:53 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 5/8: Loading telegram_bot"
+    },
+    {
+      "time": "2026-05-24 17:57:54 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 6/8: Loading bot_control + diagnostics"
+    },
+    {
+      "time": "2026-05-24 17:57:54 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 7/8: Loading StabilityMonitor"
+    },
+    {
+      "time": "2026-05-24 17:57:54 UTC",
+      "phase": "CONNECTING",
+      "detail": "Step 8/8: Loading paper_trading + mt5_connector"
+    }
+  ],
+  "startup_traceback": null
 }

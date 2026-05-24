@@ -3,7 +3,8 @@ runtime_state.py
 ────────────────
 Persistent runtime state for the watchdog monitoring loop.
 
-Tracks uptime, restart count, recovery events, and health checks.
+Tracks uptime, restart count, recovery events, health checks,
+startup phases, and crash diagnostics.
 State is stored in trades/runtime_state.json so it survives process
 restarts and lets the dashboard show live health information.
 """
@@ -30,19 +31,23 @@ def _now_ts() -> float:
 def _defaults() -> dict:
     return {
         "status":               "starting",
+        "startup_phase":        "STARTING",
+        "startup_error":        None,
+        "startup_traceback":    None,
+        "startup_log":          [],
         "start_time":           None,
         "start_timestamp":      None,
-        "stop_timestamp":       None,   # unix timestamp when the bot cleanly stopped
+        "stop_timestamp":       None,
         "restart_count":        0,
         "total_crashes":        0,
         "last_crash_at":        None,
         "last_crash_reason":    None,
         "consecutive_failures": 0,
         "last_healthy_at":      None,
-        "last_cycle_at":        None,   # timestamp of the last completed trading cycle
-        "paused_at":            None,   # timestamp when the bot was last paused
-        "recovery_events":      [],     # [{time, type, message}]
-        "health_checks":        [],     # [{time, status, note}]
+        "last_cycle_at":        None,
+        "paused_at":            None,
+        "recovery_events":      [],
+        "health_checks":        [],
     }
 
 
@@ -77,13 +82,11 @@ def save_runtime_state(state: dict) -> None:
             json.dump(state, f, indent=2)
         os.replace(tmp, RUNTIME_STATE_FILE)
     except Exception:
-        # Fallback: try direct write if replace fails (cross-device edge case)
         try:
             with open(RUNTIME_STATE_FILE, "w") as f:
                 json.dump(state, f, indent=2)
         except Exception:
             pass
-        # Clean up orphaned tmp file if it exists
         try:
             os.unlink(tmp)
         except Exception:
@@ -96,6 +99,9 @@ def record_startup(state: dict) -> None:
     """Mark a new startup — increments restart counter and resets failures."""
     now = _now()
     state["status"]               = "running"
+    state["startup_phase"]        = "RUNNING"
+    state["startup_error"]        = None
+    state["startup_traceback"]    = None
     state["start_time"]           = now
     state["start_timestamp"]      = _now_ts()
     state["restart_count"]       += 1
@@ -104,6 +110,30 @@ def record_startup(state: dict) -> None:
     state["paused_at"]            = None
     _add_event(state, "startup",
                f"Bot started (run #{state['restart_count']})")
+
+
+def record_startup_phase(state: dict, phase: str, detail: str = "") -> None:
+    """Record a startup phase transition (e.g. STARTING → CONNECTING → RUNNING)."""
+    state["startup_phase"] = phase
+    log = state.setdefault("startup_log", [])
+    log.append({
+        "time":   _now(),
+        "phase":  phase,
+        "detail": detail,
+    })
+    state["startup_log"] = log[-50:]
+
+
+def record_startup_error(state: dict, phase: str, error: str, tb: str = "") -> None:
+    """Record a startup failure with full traceback."""
+    state["status"]            = "crashed"
+    state["startup_phase"]     = "CRASHED"
+    state["startup_error"]     = f"[{phase}] {error}"
+    state["startup_traceback"] = tb[:4000] if tb else None
+    state["last_crash_at"]     = _now()
+    state["last_crash_reason"] = f"Startup crash in {phase}: {error[:200]}"
+    state["total_crashes"]     = state.get("total_crashes", 0) + 1
+    _add_event(state, "crash", f"Startup crash in {phase}: {error[:120]}")
 
 
 def record_crash(state: dict, error: str) -> None:
@@ -203,6 +233,8 @@ def get_health_summary(state: dict) -> dict:
 
     if status == "stopped":
         health = "stopped"
+    elif status == "crashed":
+        health = "crashed"
     elif status == "paused":
         health = "paused"
     elif failures >= 5:
@@ -217,6 +249,9 @@ def get_health_summary(state: dict) -> dict:
     return {
         "health":               health,
         "status":               status,
+        "startup_phase":        state.get("startup_phase"),
+        "startup_error":        state.get("startup_error"),
+        "startup_traceback":    state.get("startup_traceback"),
         "uptime":               format_uptime(state),
         "uptime_seconds":       get_uptime_seconds(state),
         "restart_count":        state.get("restart_count", 0),

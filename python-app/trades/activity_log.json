@@ -1,6 +1,30 @@
 {
   "events": [
     {
+      "id": "1779645471255-t4fd",
+      "ts": "2026-05-24T17:57:51.255Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
+      "id": "1779645461919-206y",
+      "ts": "2026-05-24T17:57:41.919Z",
+      "type": "stop",
+      "label": "Bot stopped",
+      "detail": "Stop command sent from dashboard",
+      "severity": "info"
+    },
+    {
+      "id": "1779645401133-a5kw",
+      "ts": "2026-05-24T17:56:41.133Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
       "id": "1779640552447-dway",
       "ts": "2026-05-24T16:35:52.447Z",
       "type": "bot_exit",

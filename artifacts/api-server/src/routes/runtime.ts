@@ -5,10 +5,11 @@ import { getBotStartedAt } from "./bot.js";
 
 const router: IRouter = Router();
 
-const BOT_DIR            = path.resolve(process.cwd(), "../../python-app");
-const RUNTIME_STATE_FILE = path.join(BOT_DIR, "trades/runtime_state.json");
-const HEARTBEAT_FILE     = path.join(BOT_DIR, "trades/heartbeat.json");
-const CRASH_LOG_FILE     = path.join(BOT_DIR, "logs/crash_log.jsonl");
+const BOT_DIR              = path.resolve(process.cwd(), "../../python-app");
+const RUNTIME_STATE_FILE   = path.join(BOT_DIR, "trades/runtime_state.json");
+const HEARTBEAT_FILE       = path.join(BOT_DIR, "trades/heartbeat.json");
+const CRASH_LOG_FILE       = path.join(BOT_DIR, "logs/crash_log.jsonl");
+const RUNTIME_CRASH_LOG    = path.join(BOT_DIR, "logs/runtime_crash.log");
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -50,6 +51,26 @@ function getRecentCrashes(n = 5): { timestamp: string; reason: string }[] {
   }
 }
 
+function getLastRuntimeCrashSnippet(): string | null {
+  try {
+    const content = fs.readFileSync(RUNTIME_CRASH_LOG, "utf-8");
+    if (!content.trim()) return null;
+    // Return last crash block (after the last "=====..." line pair)
+    const lines = content.split("\n");
+    let start = lines.length - 1;
+    let equalsCount = 0;
+    for (let i = lines.length - 1; i >= 0; i--) {
+      if (lines[i].startsWith("=".repeat(30))) {
+        equalsCount++;
+        if (equalsCount === 2) { start = i; break; }
+      }
+    }
+    return lines.slice(start).join("\n").slice(0, 2000) || null;
+  } catch {
+    return null;
+  }
+}
+
 function normaliseEvents(events: unknown[]): { timestamp: string; type: string; message: string }[] {
   if (!Array.isArray(events)) return [];
   return events.map((ev) => {
@@ -79,10 +100,11 @@ function formatUptime(startTs: number | null, stopTs: number | null, status: str
  * Derive health from runtime state + heartbeat signals.
  *
  * Priority:
- *   1. "starting" — explicit or inferred from bot start grace period
- *   2. "stopped"  — explicit or implied by stale files with no heartbeat
- *   3. "paused"   — explicit
- *   4. "critical/degraded/recovering/healthy" — based on failure counters
+ *   1. "starting"  — explicit or inferred from bot start grace period
+ *   2. "crashed"   — startup failure with traceback
+ *   3. "stopped"   — explicit or stale file with no heartbeat
+ *   4. "paused"    — explicit
+ *   5. "critical/degraded/recovering/healthy" — based on failure counters
  */
 function deriveHealth(
   state: Record<string, unknown>,
@@ -93,16 +115,16 @@ function deriveHealth(
   const status   = (state.status as string) || "unknown";
   const failures = (state.consecutive_failures as number) || 0;
 
-  if (isStarting || status === "starting")          return "starting";
-  if (status === "stopped")                         return "stopped";
-  if (status === "paused")                          return "paused";
+  if (isStarting || status === "starting") return "starting";
+  if (status === "crashed")               return "crashed";
+  if (status === "stopped")               return "stopped";
+  if (status === "paused")               return "paused";
 
-  // Bot is supposed to be running — verify with heartbeat / file age
-  const ZOMBIE_THRESHOLD_MS = 3 * 60 * 1000; // 3 min (3 missed 60-s heartbeats)
+  const ZOMBIE_THRESHOLD_MS = 3 * 60 * 1000;
   const isAlive = hbAlive || fileAgeMs < ZOMBIE_THRESHOLD_MS;
 
   if ((status === "running" || status === "recovering") && !isAlive) {
-    return "stopped"; // zombie — report as stopped
+    return "stopped";
   }
 
   if (failures >= 5)           return "critical";
@@ -127,42 +149,58 @@ router.get("/runtime", (_req, res) => {
   } catch { /* file might not exist */ }
 
   // ── Heartbeat
-  const hb          = readHeartbeat();
-  let   hbAgeMs     = Infinity;
+  const hb      = readHeartbeat();
+  let hbAgeMs   = Infinity;
   if (hb.updated_at) {
     try { hbAgeMs = Date.now() - new Date(hb.updated_at).getTime(); } catch { /* ignore */ }
   }
-  const HB_MAX_AGE_MS = 3 * 60 * 1000; // 3 min = 3 missed heartbeats
+  const HB_MAX_AGE_MS = 3 * 60 * 1000;
   const hbAlive       = hb.bot_alive === true && hbAgeMs < HB_MAX_AGE_MS;
 
-  // ── Grace period check (set by bot.ts when process was spawned)
+  // ── Grace period check
   const botStartedAt  = getBotStartedAt();
   const inGracePeriod = botStartedAt !== null && Date.now() - botStartedAt < 90_000;
   const isStarting    = inGracePeriod || (state.status as string) === "starting";
 
-  const health     = deriveHealth(state, fileAgeMs, hbAlive, isStarting);
-  const isStopped  = health === "stopped";
+  const health    = deriveHealth(state, fileAgeMs, hbAlive, isStarting);
+  const isStopped = health === "stopped";
+  const isCrashed = health === "crashed";
 
   const realStatus: string = (() => {
-    if (isStarting)  return "starting";
-    if (isStopped)   return "stopped";
+    if (isStarting) return "starting";
+    if (isCrashed)  return "crashed";
+    if (isStopped)  return "stopped";
     return (state.status as string) ?? "unknown";
   })();
 
   const uptimeSeconds = (() => {
     if (!startTs) return 0;
-    const endTs = (isStopped && stopTs) ? stopTs : Date.now() / 1000;
+    const endTs = ((isStopped || isCrashed) && stopTs) ? stopTs : Date.now() / 1000;
     return Math.max(0, endTs - startTs);
   })();
 
-  // loop_alive: true only if heartbeat is fresh OR file recently updated AND not stopped
-  const loopAlive = !isStopped && !isStarting && (
+  const loopAlive = !isStopped && !isCrashed && !isStarting && (
     hbAlive || fileAgeMs < 3 * 60 * 1000
   );
+
+  // Startup diagnostics fields
+  const startupPhase     = (state.startup_phase as string) ?? null;
+  const startupError     = (state.startup_error as string) ?? null;
+  const startupTraceback = (state.startup_traceback as string) ?? null;
+  const startupLog       = (state.startup_log as unknown[]) ?? [];
+
+  // If crashed but no explicit error in state, try runtime_crash.log
+  const crashSnippet = isCrashed && !startupError
+    ? getLastRuntimeCrashSnippet()
+    : null;
 
   const summary = {
     health,
     status:               realStatus,
+    startup_phase:        startupPhase,
+    startup_error:        startupError ?? crashSnippet,
+    startup_traceback:    startupTraceback,
+    startup_log:          startupLog.slice(-20),
     uptime:               formatUptime(startTs, stopTs, realStatus),
     uptime_seconds:       uptimeSeconds,
     loop_alive:           loopAlive,
@@ -176,12 +214,11 @@ router.get("/runtime", (_req, res) => {
     paused_at:            (state.paused_at             as string) ?? null,
     recent_events:        normaliseEvents(rawEvents.slice(-10)),
     recent_crashes:       getRecentCrashes(5),
-    // Extra diagnostic fields for the dashboard
     _heartbeat: {
-      alive:      hbAlive,
-      age_ms:     hbAgeMs === Infinity ? null : hbAgeMs,
-      bot_alive:  hb.bot_alive  ?? null,
-      watchdog:   hb.watchdog_alive ?? null,
+      alive:     hbAlive,
+      age_ms:    hbAgeMs === Infinity ? null : hbAgeMs,
+      bot_alive: hb.bot_alive  ?? null,
+      watchdog:  hb.watchdog_alive ?? null,
     },
     _file_age_ms: fileAgeMs === Infinity ? null : fileAgeMs,
     _in_grace:    inGracePeriod,
